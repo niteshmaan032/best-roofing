@@ -289,3 +289,7 @@ a.gk-ab-cred:hover { border-color: #fff; background: rgba(5, 15, 51, .55); color
   .gk-ab-rail__list { gap: 8px 16px; }
   .gk-ab-rail__list li { font-size: 14px; }
 }
+
+
+/* Sean's call, Nov 27: the hero block sits a little higher. */
+.gk-ab-hero { padding-top: clamp(1rem, .75rem + 1vw, 1.5rem); }

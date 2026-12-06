@@ -431,3 +431,8 @@
 @media (prefers-reduced-motion: reduce) {
   .pj-lb[open] { animation: none; }
 }
+
+/* Nov 27 call: the estimate and call buttons are the same size on tablets too. */
+@media (min-width: 40.0625em) and (max-width: 68em) {
+  .pj-cta .quote-banner__actions.eq-pair { display: grid; }
+}

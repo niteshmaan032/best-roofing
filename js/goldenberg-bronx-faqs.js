@@ -1,7 +1,7 @@
 /* Goldenberg Roofing Bronx: goldenberg-bronx-faqs.html. Loads after
    js/goldenberg-bronx.js.
 
-   Live search over the five FAQ topics: hides questions (and whole topics)
+   Live search over the ten FAQ topics: hides questions (and whole topics)
    that do not match, highlights the match, opens the first hit, and keeps
    the contents counts in step. One answer is open at a time across the page
    through the shared <details name="gx-faqs">. */

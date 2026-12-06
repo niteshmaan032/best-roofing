@@ -55,10 +55,11 @@
 .ct-hero__h1 {
   margin: .6rem 0 0;
   color: var(--white);
-  font-size: clamp(2.375rem, 1.5rem + 3.2vw, 4.25rem);
+  /* Nov 27 call: "your Manhattan roof", set about 15% smaller (was clamp(2.375rem, 1.5rem + 3.2vw, 4.25rem)). */
+  font-size: clamp(2.02rem, 1.275rem + 2.72vw, 3.6rem);
   font-weight: 800;
   letter-spacing: -.04em;
-  line-height: 1.02;
+  line-height: 1.04;
 }
 .ct-hero__h1-line { display: block; }
 
@@ -272,7 +273,7 @@
 @media (max-width: 40em) {
   .ct-hero { padding-block: 1.5rem 1.75rem; }
   .ct-hero__grid { gap: 1.1rem; }
-  .ct-hero__h1 { font-size: clamp(2.25rem, 10vw, 2.75rem); }
+  .ct-hero__h1 { font-size: clamp(1.9rem, 8.5vw, 2.35rem); }
   .ct-hero__call { display: flex; width: 100%; }
   .ct-hero__checks { justify-content: center; gap: .6rem 1.1rem; }
   .ct-hero__checks li { font-size: .875rem; }

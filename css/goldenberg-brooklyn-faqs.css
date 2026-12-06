@@ -157,3 +157,19 @@
   .gk-fq-ask__facts { grid-template-columns: minmax(0, 1fr); }
   .gk-fq-ask .gk-actions .gk-btn { flex: 1 1 100%; }
 }
+
+
+/* Sean's call, Nov 27: ten topics now. The desktop rail stays compact so all
+   ten fit beside the questions; on phones a "Swipe to see more" line sits
+   under the sideways row of topic chips. */
+@media (min-width: 960px) {
+  .gk-fq-rail { gap: 10px; }
+  .gk-fq-chips { gap: 2px; }
+  .gk-fq-chip { min-height: 40px; padding-block: 4px; font-size: 14.5px; }
+  .gk-fq-chip__icon { width: 30px; height: 30px; font-size: 13px; }
+}
+.gk-fq-hint { margin: 6px 0 0; font-size: 12.5px; }
+/* Short laptop screens: keep all ten topics in view in the sticky rail. */
+@media (min-width: 960px) and (max-height: 820px) {
+  .gk-fq-rail__help { display: none; }
+}

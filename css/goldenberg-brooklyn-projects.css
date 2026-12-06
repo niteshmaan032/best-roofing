@@ -215,3 +215,7 @@
   .gk-pj-lb__actions { flex-wrap: wrap; }
   .gk-pj-lb__actions .gk-btn { padding-inline: 12px; font-size: 14.5px; }
 }
+
+
+/* Sean's call, Nov 27: "Swipe to see more" under the sideways chip row on phones. */
+.gk-pj-hint { align-self: stretch; margin: -2px 0 0; }

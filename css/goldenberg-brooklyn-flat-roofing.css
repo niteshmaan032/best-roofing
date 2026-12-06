@@ -273,3 +273,18 @@
   .gk-fr-cta { grid-template-columns: minmax(0, 1fr); }
   .gk-fr-cta__icon { width: 50px; height: 50px; font-size: 21px; }
 }
+
+
+/* Sean's call, Nov 27 ---------------------------------------------------------- */
+/* Hero: the copy starts level with the top of the photo. */
+.gk-fr-hero__grid { align-items: start; }
+/* Closing CTA: the navy slab and its yellow edge hang off the button row
+   (kit .gk-slab), so the yellow line never runs through "Get A Free Estimate". */
+.gk-fr-cta::before, .gk-fr-cta::after { display: none; }
+@media (max-width: 1199px) {
+  .gk-fr-cta { grid-template-columns: auto minmax(0, 1fr); border-top: 4px solid var(--gk-yellow); }
+  .gk-fr-cta__actions { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .gk-fr-cta { grid-template-columns: minmax(0, 1fr); }
+}

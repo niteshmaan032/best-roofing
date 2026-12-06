@@ -172,3 +172,28 @@
 @media (min-width: 64.0625rem) {
   .gk-ct-office { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 }
+
+
+/* Sean's call, Nov 27 ---------------------------------------------------------- */
+/* No yellow marker under "Brooklyn roof." */
+.gk-ct-hero__title .gk-hl--plain { background: none; padding: 0; }
+/* The hero description and "Prefer to talk?" read in black, not grey. */
+.gk-ct-hero__sub, .gk-ct-call__note { color: var(--gk-ink); }
+/* Form heading and its line centred. */
+.gk-ct-form__sub { text-align: center; }
+/* Card + "Google 5-Stars" line share the form column. */
+.gk-ct-side { grid-area: form; align-self: start; min-width: 0; }
+@media (max-width: 959px) { .gk-ct-side { max-width: 640px; width: 100%; } }
+/* Under "We'll call you back within the hour": privacy line, then Google
+   5-Stars under the card (as on bestroofing4-contact-v3.html). */
+.gk-ct-form__private {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  margin: .3rem 0 0; color: var(--gk-muted); font-size: 12.5px; font-weight: 500;
+}
+.gk-ct-form__private i { font-size: .72rem; color: var(--gk-blue); }
+.gk-ct-google {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .6rem;
+  margin: 1rem 0 0; color: var(--gk-ink);
+  font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); font-weight: 800; letter-spacing: -.01em;
+}
+.gk-ct-google__stars { display: inline-flex; gap: .2rem; color: #F5B400; font-size: .95em; }

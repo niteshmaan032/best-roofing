@@ -2644,3 +2644,60 @@ a[href^="tel:"] { white-space: nowrap; }
   .ab2__note { margin-top: .9rem; font-size: .9375rem; }
   .ab2__actions { margin-top: 1.1rem; }
 }
+
+/* ==========================================================================
+   Nov 27 call (Sean)
+   ========================================================================== */
+
+/* Homepage hero: a Goldenberg Roofing NYC crew photo replaces the stock video. */
+.hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 35%; }
+
+/* A call button that sits beside an estimate button is the same size:
+   equal columns sized to the wider of the two. Phones keep their own
+   stacked, full-width layout. */
+@media (min-width: 40.0625em) {
+  .eq-pair.eq-pair { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; width: fit-content; max-width: 100%; }
+  .eq-pair.eq-pair > * { width: 100%; min-width: 0; margin: 0; }
+}
+
+/* "We'll call you back within the hour" carries the phone icon. */
+.form-callback { display: flex; align-items: center; justify-content: center; gap: .45rem; }
+.form-callback > i { font-size: .85em; }
+
+/* Roofing menu: "All Other Roofing" stays lightly shaded, like a hovered row. */
+.panel__list a.panel__all { color: var(--blue); background: var(--surface-2); padding-left: 1.75rem; font-weight: 600; }
+.panel__list a.panel__all::before { opacity: 1; transform: translateX(0); }
+.panel__list a.panel__all:hover { background: #E7EDFA; }
+.drawer__sub a.drawer__all { margin: .25rem 0; padding-left: 1rem; border-radius: .5rem; background: var(--surface-2); color: var(--blue); font-weight: 600; }
+
+/* Menu foot: a Free Estimate button in place of the phone number. */
+.panel__foot a.panel__estimate { min-height: 2.625rem; padding: .5rem 1.25rem; font-size: .9375rem; }
+
+/* Review badges: Google 5.0 and Yelp 5.0 with stars, no review counts. */
+.review-badge__rate { display: flex; align-items: center; gap: .35rem; margin-top: .2rem; }
+.review-badge__rate b { color: var(--blue-night); font-size: .8125rem; font-weight: 800; }
+.review-badge__stars { display: inline-flex; gap: 1px; color: #F5B400; font-size: .6875rem; }
+
+/* Header: "Call (212) 457-1324" is longer than the bare number, so the pill
+   tightens on narrow desktops where the full menu still shows. */
+@media (min-width: 68.0625em) and (max-width: 80em) {
+  .bar__call { gap: .5rem; min-height: 2.75rem; padding-inline: .95rem; font-size: .875rem; }
+}
+
+/* Mobile header: the call button says "Call" beside the phone icon where
+   there is room; on the narrowest phones it falls back to the icon. */
+@media (max-width: 68em) {
+  .bar__phone { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; width: auto; padding-inline: .8rem; font-weight: 800; }
+  .bar__phone-word { font-size: .9375rem; line-height: 1; }
+}
+@media (max-width: 23.6875em) {
+  .bar__phone { width: 2.75rem; padding-inline: 0; }
+  .bar__phone-word { display: none; }
+}
+
+/* Swipe hint under the What We Do and Recent Work sliders (phones only) */
+.swipe-hint { display: none; }
+@media (max-width: 40em) {
+  .swipe-hint { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .5rem 0 0; color: var(--blue); font-size: .8125rem; font-weight: 700; }
+  .swipe-hint i { color: var(--yellow-deep); font-size: .75rem; }
+}

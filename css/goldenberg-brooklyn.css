@@ -32,7 +32,7 @@
   --gk-navy-900: #050F33;
   --gk-ink: #0B1633;           /* headings */
   --gk-text: #27324E;          /* body copy */
-  --gk-muted: #56627D;
+  --gk-muted: #27324E;         /* Sean, Nov 27: grey copy reads as black (was #56627D) */
   --gk-line: #DCE3F1;
   --gk-line-strong: #C3CFE7;
   --gk-pale: #EEF3FC;          /* very pale blue surface */
@@ -215,16 +215,20 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .gk-header__call:hover { transform: none; color: var(--gk-nav-ink); }
 .gk-header__call-icon { width: 1.05rem; height: 1.05rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Menu button: three bars that turn into an X. */
+/* Menu button: "Menu" with three bars that turn into an X (Sean, Nov 27:
+   the word Menu, not just the hamburger, as on the main NYC site). */
 .gk-burger {
-  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-  width: 2.75rem; height: 2.75rem; padding: 0;
-  border: 1px solid var(--gk-nav-line-strong); border-radius: var(--gk-radius-sm); background: #fff; cursor: pointer;
+  display: none; align-items: center; justify-content: center; gap: .5rem;
+  height: 2.75rem; padding: 0 .9rem 0 .8rem;
+  border: 1px solid var(--gk-blue); border-radius: var(--gk-radius-sm); background: var(--gk-blue);
+  color: #fff; font-family: var(--gk-font); font-size: .98rem; font-weight: 700; line-height: 1; cursor: pointer;
 }
-.gk-burger span { width: 1.25rem; height: 2px; border-radius: 2px; background: var(--gk-nav-ink); transition: transform .2s, opacity .2s; }
-.gk-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.gk-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.gk-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.gk-burger:hover { background: var(--gk-blue-600); border-color: var(--gk-blue-600); }
+.gk-burger__bars { display: flex; flex-direction: column; justify-content: center; gap: 4px; width: 1.125rem; }
+.gk-burger__bars span { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.gk-burger[aria-expanded="true"] .gk-burger__bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.gk-burger[aria-expanded="true"] .gk-burger__bars span:nth-child(2) { opacity: 0; }
+.gk-burger[aria-expanded="true"] .gk-burger__bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 88rem) {      /* 1408px: same switch point as Bronx */
   .gk-nav { display: none; }
@@ -272,6 +276,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .gk-drawer__link { padding: .7rem 0; font-size: 1.0625rem; }
   .gk-drawer__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .75rem; }
   .gk-drawer__actions .gk-btn { min-height: 2.9rem; padding-inline: .5rem; font-size: .95rem; }
+}
+@media (max-width: 30rem) {
+  /* "Call (718) 360-5527" needs the full width on phones. */
+  .gk-drawer__actions { grid-template-columns: minmax(0, 1fr); }
 }
 
 
@@ -352,7 +360,7 @@ a.gk-badge:hover { border-color: var(--gk-blue); color: var(--gk-blue); }
   box-shadow: var(--gk-shadow-lg);
 }
 .gk-quote--flat { box-shadow: var(--gk-shadow-sm); border: 1px solid var(--gk-line); border-top: 6px solid var(--gk-yellow); }
-.gk-quote__title { margin-bottom: 12px; font-size: 1.375rem; font-weight: 800; line-height: 1.2; color: var(--gk-ink); letter-spacing: -.015em; }
+.gk-quote__title { margin-bottom: 12px; font-size: 1.375rem; font-weight: 800; line-height: 1.2; color: var(--gk-ink); letter-spacing: -.015em; text-align: center; }   /* centred: Sean, Nov 27 */
 
 .gk-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
 .gk-field { display: grid; gap: 5px; min-width: 0; align-content: start; }
@@ -438,12 +446,13 @@ a.gk-badge:hover { border-color: var(--gk-blue); color: var(--gk-blue); }
    Desktop: copy | form card, centred against each other.
    1440x630 fold holds heading, copy, CTAs, badges and the whole form. */
 .gk-hero--form { padding-block: 32px 36px; }
+/* Sean, Nov 27: the copy starts level with the top (yellow bar) of the form card. */
 .gk-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 440px;
   grid-template-areas: "copy side";
   column-gap: clamp(32px, 4.5vw, 72px);
-  align-items: center;
+  align-items: start;
 }
 .gk-hero__copy { grid-area: copy; }
 .gk-hero__side { grid-area: side; }
@@ -639,19 +648,36 @@ a.gk-badge:hover { border-color: var(--gk-blue); color: var(--gk-blue); }
 
 /* 15. CTA band ------------------------------------------------------------- */
 .gk-cta-band { position: relative; overflow: hidden; background: var(--gk-blue); color: var(--gk-on-dark); padding-block: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
-.gk-cta-band::before {           /* navy slab with a yellow edge on the right */
-  content: ""; position: absolute; right: -60px; top: 0; bottom: 0; width: 38%;
-  background: var(--gk-navy); transform: skewX(-14deg); transform-origin: top;
-}
-.gk-cta-band::after { content: ""; position: absolute; right: calc(38% - 60px); top: 0; bottom: 0; width: 10px; background: var(--gk-yellow); transform: skewX(-14deg); transform-origin: top; }
 .gk-cta-band__inner { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 28px; }
+/* Navy slab with a yellow edge behind the buttons. Sean, Nov 27: the yellow
+   line ran through "Get A Free Estimate", so the slab now hangs off the button
+   row itself and its edge always sits clear to the left of the buttons. The
+   band clips it at the top, bottom and right. */
+.gk-cta-band__inner > .gk-actions { position: relative; }
+@media (min-width: 1200px) {
+  /* Keep the copy clear of the slab: the buttons sit 84px from the text. */
+  .gk-cta-band__inner > .gk-actions, .gk-slab { margin-left: 56px; }
+}
+.gk-cta-band__inner > .gk-actions::before,
+.gk-slab::before {
+  content: ""; position: absolute; z-index: -1; top: -240px; bottom: -240px; left: -40px; width: 200vw;
+  border-left: 10px solid var(--gk-yellow); background: var(--gk-navy);
+  transform: skewX(-14deg); pointer-events: none;
+}
 .gk-cta-band__icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: var(--gk-radius); background: var(--gk-yellow); color: var(--gk-ink); font-size: 24px; }
 .gk-cta-band .gk-eyebrow { margin-bottom: 6px; color: var(--gk-yellow); }
 .gk-cta-band .gk-eyebrow::before { background: #fff; }
 .gk-cta-band__title { color: #fff; font-size: clamp(1.35rem, 1.05rem + 1vw, 1.95rem); font-weight: 800; line-height: 1.18; letter-spacing: -.015em; }
 .gk-cta-band__text { margin-top: 6px; max-width: 58ch; color: var(--gk-on-dark); font-size: 15.5px; }
+/* Below 1200px there is no room for copy, slab and buttons side by side:
+   the buttons drop under the copy and the slab goes. */
+@media (max-width: 1199px) {
+  .gk-cta-band__inner > .gk-actions::before, .gk-slab::before { display: none; }
+  .gk-cta-band__inner { grid-template-columns: auto minmax(0, 1fr); }
+  .gk-cta-band .gk-actions { grid-column: 1 / -1; }
+  .gk-cta-band { border-top: 4px solid var(--gk-yellow); }
+}
 @media (max-width: 959px) {
-  .gk-cta-band::before, .gk-cta-band::after { display: none; }
   .gk-cta-band__inner { grid-template-columns: auto minmax(0, 1fr); }
   .gk-cta-band .gk-actions { grid-column: 1 / -1; }
 }
@@ -793,3 +819,48 @@ a.gk-badge:hover { border-color: var(--gk-blue); color: var(--gk-blue); }
    the slot, the fallback Google card hides. If it fails to load, the card stays. */
 .gk-ti-slot:has([class*="ti-widget"]) .gk-gcard { display: none; }
 .gk-ti-slot:has([class*="ti-widget"]) { min-height: 0; }
+
+
+/* ==========================================================================
+   Sean's call, Nov 27
+   ========================================================================== */
+
+/* Estimate + call side by side are the same size (the call button now says
+   "Call (718) 360-5527", or "Call Now"). Rows still wrap on narrow screens. */
+.gk-actions:has(> .gk-btn--call) > .gk-btn { min-width: 14rem; }
+.gk-actions:has(> .gk-btn--call) > .gk-btn--lg { min-width: 15rem; }
+.gk-slab { position: relative; }
+
+/* Reviews heading: Google 5.0 and Yelp 5.0 badges with their logos, beside
+   the Trustindex widget (same pair as the other Goldenberg sites). Review
+   counts are left out on purpose: they go stale. */
+.gk-rbadges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; list-style: none; }
+.gk-rbadge {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 58px; padding: 8px 18px 8px 10px;
+  border: 1px solid var(--gk-line-strong); border-radius: var(--gk-radius);
+  background: #fff; color: var(--gk-ink); line-height: 1.15; box-shadow: var(--gk-shadow-sm);
+}
+a.gk-rbadge { transition: border-color .18s ease, transform .18s ease; }
+a.gk-rbadge:hover { border-color: var(--gk-blue); color: var(--gk-ink); transform: translateY(-1px); }
+.gk-rbadge img { flex: none; width: 36px; height: 36px; object-fit: contain; }
+.gk-rbadge__name { display: block; font-size: 15.5px; font-weight: 800; }
+.gk-rbadge__score { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 14.5px; font-weight: 800; }
+.gk-rbadge__stars { display: inline-flex; gap: 2px; color: #F5B400; font-size: 12.5px; }
+.gk-head__side .gk-rbadges { justify-content: flex-end; }
+@media (max-width: 859px) {
+  .gk-head__side .gk-rbadges { justify-content: flex-start; }
+}
+@media (max-width: 359px) {
+  .gk-rbadge { padding-right: 12px; }
+}
+
+/* Keep whatever the Trustindex widget draws inside its own box. */
+.gk-ti-slot { min-width: 0; max-width: 100%; }
+
+/* "Swipe to see more" under rows that scroll sideways on phones. The shared
+   JS shows it only while its row really overflows. */
+.gk-swipe-hint {
+  margin: 8px 0 0; color: var(--gk-muted); font-size: 13px; font-weight: 600;
+  letter-spacing: .01em; text-align: center;
+}

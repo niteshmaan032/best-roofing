@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/goldenberg-bronx.css?v=4">
-  <link rel="stylesheet" href="css/goldenberg-bronx-faqs.css?v=1">
+  <link rel="stylesheet" href="css/goldenberg-bronx.css?v=6">
+  <link rel="stylesheet" href="css/goldenberg-bronx-faqs.css?v=2">
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -76,8 +76,8 @@
     </nav>
 
     <div class="header__cta">
-      <a class="btn btn--solid header__btn" href="tel:+17186634786" aria-label="Call (718) 663-4786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="btn__label">Call (718) 663-4786</span></a>
-      <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <a class="btn btn--solid header__btn" href="tel:+17186634786" aria-label="Call (718) 663-4786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="btn__label">Call<span class="btn__num"> (718) 663-4786</span></span></a>
+      <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-btn__word">Menu</span></button>
     </div>
   </div>
 
@@ -111,7 +111,7 @@
       </ul>
       <div class="drawer__actions">
         <a class="btn btn--navy btn--solid" href="goldenberg-bronx-contact.html">Free Estimate</a>
-        <a class="btn btn--solid" href="tel:+17186634786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>(718) 663-4786</a>
+        <a class="btn btn--solid" href="tel:+17186634786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (718) 663-4786</a>
       </div>
     </nav>
   </div>
@@ -141,7 +141,7 @@
           <button type="button" data-faq-term="leak">Leaks</button>
           <button type="button" data-faq-term="gutter">Gutters</button>
         </div>
-        <p class="gx-faqs-search__status" id="faq-status" data-faq-status aria-live="polite">30 questions in 5 topics</p>
+        <p class="gx-faqs-search__status" id="faq-status" data-faq-status aria-live="polite">55 questions in 10 topics</p>
       </div>
     </div>
   </section>
@@ -153,14 +153,19 @@
         <div class="gx-faqs-toc__head">
           <p class="gx-kicker">In this guide</p>
           <h2 class="gx-faqs-toc__title" id="contents-title">Contents</h2>
-          <p class="gx-faqs-toc__note">Five topics, thirty questions. Pick a topic or search above.</p>
+          <p class="gx-faqs-toc__note">Ten topics, fifty-five questions. Pick a topic or search above.</p>
         </div>
         <ol class="gx-faqs-toc__list">
           <li><a class="gx-faqs-toc__link" href="#roofing"><span class="gx-faqs-toc__num">1.</span><span class="gx-faqs-toc__name">Roofing in the Bronx</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
-          <li><a class="gx-faqs-toc__link" href="#buildings"><span class="gx-faqs-toc__num">2.</span><span class="gx-faqs-toc__name">Apartment Buildings &amp; Roof Access</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
-          <li><a class="gx-faqs-toc__link" href="#repairs"><span class="gx-faqs-toc__num">3.</span><span class="gx-faqs-toc__name">Inspections &amp; Repairs</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
-          <li><a class="gx-faqs-toc__link" href="#drainage"><span class="gx-faqs-toc__num">4.</span><span class="gx-faqs-toc__name">Gutters, Siding &amp; Masonry</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
-          <li><a class="gx-faqs-toc__link" href="#working"><span class="gx-faqs-toc__num">5.</span><span class="gx-faqs-toc__name">Working With Us</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#flat"><span class="gx-faqs-toc__num">2.</span><span class="gx-faqs-toc__name">Flat Roof Systems</span><span class="gx-faqs-toc__count" data-index-count>5 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#shingle"><span class="gx-faqs-toc__num">3.</span><span class="gx-faqs-toc__name">Shingle Roofing</span><span class="gx-faqs-toc__count" data-index-count>5 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#replacement"><span class="gx-faqs-toc__num">4.</span><span class="gx-faqs-toc__name">Roof Replacement</span><span class="gx-faqs-toc__count" data-index-count>5 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#commercial"><span class="gx-faqs-toc__num">5.</span><span class="gx-faqs-toc__name">Commercial Roofing</span><span class="gx-faqs-toc__count" data-index-count>5 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#buildings"><span class="gx-faqs-toc__num">6.</span><span class="gx-faqs-toc__name">Apartment Buildings &amp; Roof Access</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#repairs"><span class="gx-faqs-toc__num">7.</span><span class="gx-faqs-toc__name">Inspections &amp; Repairs</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#emergency"><span class="gx-faqs-toc__num">8.</span><span class="gx-faqs-toc__name">Leaks, Storms &amp; Emergencies</span><span class="gx-faqs-toc__count" data-index-count>5 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#drainage"><span class="gx-faqs-toc__num">9.</span><span class="gx-faqs-toc__name">Gutters, Siding &amp; Masonry</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
+          <li><a class="gx-faqs-toc__link" href="#working"><span class="gx-faqs-toc__num">10.</span><span class="gx-faqs-toc__name">Working With Us</span><span class="gx-faqs-toc__count" data-index-count>6 questions</span></a></li>
         </ol>
       </nav>
       <div class="gx-faqs-empty" data-faq-empty hidden>
@@ -193,11 +198,99 @@
     </div>
   </section>
 
-  <!-- ===== 2. Apartment Buildings & Roof Access ===== -->
-  <section class="gx-section gx-faqs-group" id="buildings" aria-labelledby="g2-title">
+  <!-- ===== 2. Flat Roof Systems ===== -->
+  <section class="gx-section gx-faqs-group" id="flat" aria-labelledby="g2-title">
     <div class="container">
       <div class="gx-faqs-group__head">
-        <h2 class="gx-faqs-group__title" id="g2-title"><span class="gx-faqs-group__num">2.</span> Apartment Buildings &amp; Roof Access</h2>
+        <h2 class="gx-faqs-group__title" id="g2-title"><span class="gx-faqs-group__num">2.</span> Flat Roof Systems</h2>
+        <p class="gx-faqs-group__desc">TPO, EPDM, and modified bitumen, plus drainage and coatings.</p>
+        <p class="gx-faqs-group__meta"><span data-group-count>5 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
+      </div>
+      <div class="gx-faqs-group__cols">
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>What is the difference between TPO, EPDM, and modified bitumen?</span></summary><div class="gx-faq__a"><p>All three are membranes for flat (low-slope) roofs. TPO is a single-ply sheet, EPDM is a rubber membrane, and modified bitumen (SBS) is built up in layers. Each suits different buildings, so we recommend one after the inspection.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Which flat roof system is right for my building?</span></summary><div class="gx-faq__a"><p>It depends on the building, how the roof drains, the rooftop equipment, and how much foot traffic the roof gets. We inspect the roof, then explain the options so you can choose with clear information.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Why does water pond on my flat roof?</span></summary><div class="gx-faq__a"><p>Water that stands after rain usually means the roof is not draining the way it should, from blocked drains, sagging insulation, or a worn membrane. We find the cause and correct the drainage so water runs off.</p></div></details>
+        </div>
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>How long does a flat roof last in the Bronx?</span></summary><div class="gx-faq__a"><p>Most flat roofing systems last 10 to 20 years when properly installed and maintained. Regular inspections, clear drains, and quick repairs to flashing and seams help a flat roof last longer.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you apply reflective roof coatings?</span></summary><div class="gx-faq__a"><p>Yes. A white reflective coating can finish a flat roof and the ductwork on it, as in our recent projects. We check the membrane underneath first, because a coating cannot fix a roof that is already failing.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. Shingle Roofing ===== -->
+  <section class="gx-section gx-faqs-group" id="shingle" aria-labelledby="g3-title">
+    <div class="container">
+      <div class="gx-faqs-group__head">
+        <h2 class="gx-faqs-group__title" id="g3-title"><span class="gx-faqs-group__num">3.</span> Shingle Roofing</h2>
+        <p class="gx-faqs-group__desc">Pitched roofs on detached homes, dormers, and smaller houses.</p>
+        <p class="gx-faqs-group__meta"><span data-group-count>5 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
+      </div>
+      <div class="gx-faqs-group__cols">
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Which Bronx homes have shingle roofs?</span></summary><div class="gx-faq__a"><p>Pitched shingle roofs appear on detached homes, dormers, and smaller houses, in neighbourhoods such as Riverdale and Pelham Bay. Most Bronx row houses and apartment buildings have flat roofs instead.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>What shingles do you install?</span></summary><div class="gx-faq__a"><p>Asphalt and architectural shingles, installed over new underlayment with the ventilation and sealing done right. We help you choose the shingle that suits the house and the budget.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Can you replace a few shingles instead of the whole roof?</span></summary><div class="gx-faq__a"><p>Often, yes. When the damage is in one area, we replace the damaged shingles and reseal the flashing around them. If the whole roof is worn, we explain why a replacement is the better long-term answer.</p></div></details>
+        </div>
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Why does ventilation matter on a shingle roof?</span></summary><div class="gx-faq__a"><p>Without enough ventilation, heat and moisture build up under the roof and wear out the shingles and underlayment faster. We check the ventilation as part of every shingle roof job and correct it where needed.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>How does Bronx weather affect shingle roofs?</span></summary><div class="gx-faq__a"><p>Snow, ice, high winds, and freeze-thaw cycles loosen shingles and open gaps at the flashing over time. An inspection after a hard winter or a big storm catches lifted or missing shingles before they let water in.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Roof Replacement ===== -->
+  <section class="gx-section gx-faqs-group" id="replacement" aria-labelledby="g4-title">
+    <div class="container">
+      <div class="gx-faqs-group__head">
+        <h2 class="gx-faqs-group__title" id="g4-title"><span class="gx-faqs-group__num">4.</span> Roof Replacement</h2>
+        <p class="gx-faqs-group__desc">When a new roof makes sense and what the work involves.</p>
+        <p class="gx-faqs-group__meta"><span data-group-count>5 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
+      </div>
+      <div class="gx-faqs-group__cols">
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>When is a new roof better than another repair?</span></summary><div class="gx-faq__a"><p>When leaks keep coming back, the membrane or shingles are worn across the whole roof, or the deck underneath is damaged. Isolated damage can usually be repaired, and the inspection tells you which one your roof needs.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>What happens during a roof replacement?</span></summary><div class="gx-faq__a"><p>We remove the worn roofing, check and repair the deck, replace wet or damaged insulation, and install the new system with flashing at every edge, drain, parapet, and bulkhead. The roof is left tidy at the end of each day.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you remove the old roof down to the deck?</span></summary><div class="gx-faq__a"><p>On a full replacement, yes. A tear-off lets us find and fix damage hidden under old layers, which is common on older Bronx buildings, so the new roof sits on a sound, dry base.</p></div></details>
+        </div>
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Can you replace the roof while people live in the building?</span></summary><div class="gx-faq__a"><p>Yes. Most Bronx roofs sit above people who live and work there. We plan roof access, work hours, and debris removal with the owner or manager so residents and tenants are disrupted as little as possible.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you take away the old roofing and debris?</span></summary><div class="gx-faq__a"><p>Yes. Hoisting, removing the old roofing, and debris removal are planned up front with the building and included in the scope. We leave the roof and the street clean when the job is done.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Commercial Roofing ===== -->
+  <section class="gx-section gx-faqs-group" id="commercial" aria-labelledby="g5-title">
+    <div class="container">
+      <div class="gx-faqs-group__head">
+        <h2 class="gx-faqs-group__title" id="g5-title"><span class="gx-faqs-group__num">5.</span> Commercial Roofing</h2>
+        <p class="gx-faqs-group__desc">Stores, offices, and mixed-use buildings, planned around business hours.</p>
+        <p class="gx-faqs-group__meta"><span data-group-count>5 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
+      </div>
+      <div class="gx-faqs-group__cols">
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>What commercial roofs do you work on?</span></summary><div class="gx-faq__a"><p>Roofs on stores, offices, and mixed-use buildings across the Bronx, including storefronts with apartments above. Most are flat roofs with rooftop equipment, drains, and parapets to seal around.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Can you work around my business hours?</span></summary><div class="gx-faq__a"><p>Yes. We plan roof access and work hours around your business, your tenants, and your deliveries, so daily operations are disrupted as little as possible while the roof is done.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you work with owners and property managers on commercial buildings?</span></summary><div class="gx-faq__a"><p>Yes. You get one point of contact for managing agents, supers, and owners, plus clear written scopes and schedules that everyone can review before work starts.</p></div></details>
+        </div>
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>How do you handle HVAC units and rooftop equipment?</span></summary><div class="gx-faq__a"><p>Rooftop equipment, foot traffic, and weather wear down membranes. We keep the flashing at HVAC curbs, ductwork, bulkheads, and drains watertight, because that is where commercial roofs usually leak.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you maintain commercial roofs?</span></summary><div class="gx-faq__a"><p>Yes. Routine inspections, clearing drains, and resealing the flashing around equipment extend the life of a commercial roof and catch small problems before they reach the business below.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Apartment Buildings & Roof Access ===== -->
+  <section class="gx-section gx-faqs-group" id="buildings" aria-labelledby="g6-title">
+    <div class="container">
+      <div class="gx-faqs-group__head">
+        <h2 class="gx-faqs-group__title" id="g6-title"><span class="gx-faqs-group__num">6.</span> Apartment Buildings &amp; Roof Access</h2>
         <p class="gx-faqs-group__desc">Owners, managing agents, roof access, rooftop equipment, and bulkheads.</p>
         <p class="gx-faqs-group__meta"><span data-group-count>6 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
       </div>
@@ -216,11 +309,11 @@
     </div>
   </section>
 
-  <!-- ===== 3. Inspections & Repairs ===== -->
-  <section class="gx-section gx-faqs-group" id="repairs" aria-labelledby="g3-title">
+  <!-- ===== 7. Inspections & Repairs ===== -->
+  <section class="gx-section gx-faqs-group" id="repairs" aria-labelledby="g7-title">
     <div class="container">
       <div class="gx-faqs-group__head">
-        <h2 class="gx-faqs-group__title" id="g3-title"><span class="gx-faqs-group__num">3.</span> Inspections &amp; Repairs</h2>
+        <h2 class="gx-faqs-group__title" id="g7-title"><span class="gx-faqs-group__num">7.</span> Inspections &amp; Repairs</h2>
         <p class="gx-faqs-group__desc">When to inspect, what to watch for, and what to do about a leak.</p>
         <p class="gx-faqs-group__meta"><span data-group-count>6 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
       </div>
@@ -231,7 +324,7 @@
           <details class="gx-faq__item" name="gx-faqs"><summary><span>What are the most common roofing problems in the Bronx?</span></summary><div class="gx-faq__a"><p>Leaks, drainage problems, and membrane damage. Bronx roofs take heavy rain, snow, and summer heat, and foot traffic around rooftop equipment and freeze-thaw cycles add wear over time.</p></div></details>
         </div>
         <div class="gx-faq">
-          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you inspect the roof before recommending repairs?</span></summary><div class="gx-faq__a"><p>Yes. We inspect first so the roof repair fixes the actual cause of the problem, not just the symptom. You get clear options based on what we find.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you inspect the roof before recommending repairs?</span></summary><div class="gx-faq__a"><p>Yes. We inspect first so the roof repair fixes the actual cause of the problem, not just the symptom. You get clear options based on what we find, whether that is a targeted repair or a new roof.</p></div></details>
           <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you handle emergency roof repairs?</span></summary><div class="gx-faq__a"><p>Yes. Call <a href="tel:+17186634786">(718) 663-4786</a> about an active leak and we&rsquo;ll talk through the emergency repair and the next step. Acting quickly limits damage to the rooms and apartments below. We&rsquo;re open 24/7.</p></div></details>
           <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you offer roof maintenance?</span></summary><div class="gx-faq__a"><p>Yes. Routine maintenance, such as clearing drains, resealing flashing, and fixing small wear, extends the life of <a href="goldenberg-bronx-flat-roofing.html">flat roofs</a> and shingle roofs and reduces long-term repair costs.</p></div></details>
         </div>
@@ -239,11 +332,33 @@
     </div>
   </section>
 
-  <!-- ===== 4. Gutters, Siding & Masonry ===== -->
-  <section class="gx-section gx-faqs-group" id="drainage" aria-labelledby="g4-title">
+  <!-- ===== 8. Leaks, Storms & Emergencies ===== -->
+  <section class="gx-section gx-faqs-group" id="emergency" aria-labelledby="g8-title">
     <div class="container">
       <div class="gx-faqs-group__head">
-        <h2 class="gx-faqs-group__title" id="g4-title"><span class="gx-faqs-group__num">4.</span> Gutters, Siding &amp; Masonry</h2>
+        <h2 class="gx-faqs-group__title" id="g8-title"><span class="gx-faqs-group__num">8.</span> Leaks, Storms &amp; Emergencies</h2>
+        <p class="gx-faqs-group__desc">What to do when water is coming in, day or night.</p>
+        <p class="gx-faqs-group__meta"><span data-group-count>5 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
+      </div>
+      <div class="gx-faqs-group__cols">
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>What should I do if my roof is leaking right now?</span></summary><div class="gx-faq__a"><p>Call <a href="tel:+17186634786">(718) 663-4786</a>. We&rsquo;re open 24/7. Move valuables away from the leak and catch the water if you can, and we&rsquo;ll talk through the emergency repair and the next step with you.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you repair storm and wind damage?</span></summary><div class="gx-faq__a"><p>Yes. We repair storm damage, wind damage, and unexpected roof failures, and we&rsquo;re open 24/7. After severe weather, an inspection shows whether the flashing, shingles, or membrane were damaged, even if nothing leaks yet.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Why does my roof only leak in heavy rain?</span></summary><div class="gx-faq__a"><p>Heavy rain tests a roof&rsquo;s weak points: the flashing, the seams, the drains, and any spot where water ponds. A leak that shows only in hard rain usually means one of these is starting to fail, and it is easier to fix early.</p></div></details>
+        </div>
+        <div class="gx-faq">
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Can a leak appear far from where the roof is damaged?</span></summary><div class="gx-faq__a"><p>Yes. Water can run along the deck, beams, or pipes before it drips through a ceiling, so the stain is not always under the damage. We trace each leak to its source before we repair it.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Can snow and ice damage a flat roof?</span></summary><div class="gx-faq__a"><p>Yes. Snow and ice that sit on the roof, plus freeze-thaw cycles, open seams and crack the flashing over time. Keeping the drains clear and inspecting the roof after a hard winter limits the damage.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. Gutters, Siding & Masonry ===== -->
+  <section class="gx-section gx-faqs-group" id="drainage" aria-labelledby="g9-title">
+    <div class="container">
+      <div class="gx-faqs-group__head">
+        <h2 class="gx-faqs-group__title" id="g9-title"><span class="gx-faqs-group__num">9.</span> Gutters, Siding &amp; Masonry</h2>
         <p class="gx-faqs-group__desc">Keeping water off the walls and out of the building.</p>
         <p class="gx-faqs-group__meta"><span data-group-count>6 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
       </div>
@@ -255,31 +370,31 @@
         </div>
         <div class="gx-faq">
           <details class="gx-faq__item" name="gx-faqs"><summary><span>What causes masonry damage?</span></summary><div class="gx-faq__a"><p>Weather exposure, freeze-thaw cycles, and water getting into mortar joints all weaken masonry over time. Regular maintenance and timely repointing prevent deterioration.</p></div></details>
-          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you install and repair siding?</span></summary><div class="gx-faq__a"><p>Yes. Along with roofing, we install and repair siding, gutters, and masonry, so the walls of your home or building stay dry from the roof down.</p></div></details>
-          <details class="gx-faq__item" name="gx-faqs"><summary><span>Can masonry problems affect safety?</span></summary><div class="gx-faq__a"><p>Yes. Loose or cracked masonry on parapets and walls can put people below and the structure at risk, so timely repairs are essential.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you install and repair siding?</span></summary><div class="gx-faq__a"><p>Yes. Along with roofing, we install and repair siding, gutters, and masonry, so the walls of your home or building stay dry from the roof down. Good siding keeps moisture and wind out of the walls and helps the building hold its heat.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Can masonry problems affect safety?</span></summary><div class="gx-faq__a"><p>Yes. Loose or cracked masonry on parapets and walls can put people below and the structure at risk, so timely repairs are essential. We check parapets, chimneys, and coping along with the roof and point out anything loose.</p></div></details>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 5. Working With Us ===== -->
-  <section class="gx-section gx-faqs-group" id="working" aria-labelledby="g5-title">
+  <!-- ===== 10. Working With Us ===== -->
+  <section class="gx-section gx-faqs-group" id="working" aria-labelledby="g10-title">
     <div class="container">
       <div class="gx-faqs-group__head">
-        <h2 class="gx-faqs-group__title" id="g5-title"><span class="gx-faqs-group__num">5.</span> Working With Us</h2>
+        <h2 class="gx-faqs-group__title" id="g10-title"><span class="gx-faqs-group__num">10.</span> Working With Us</h2>
         <p class="gx-faqs-group__desc">Estimates, timelines, materials, and the standard we work to.</p>
         <p class="gx-faqs-group__meta"><span data-group-count>6 questions</span><a class="gx-faqs-group__top" href="#contents">Contents <svg aria-hidden="true"><use href="#i-up"/></svg></a></p>
       </div>
       <div class="gx-faqs-group__cols">
         <div class="gx-faq">
-          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you offer free estimates?</span></summary><div class="gx-faq__a"><p>Yes. Call <a href="tel:+17186634786">(718) 663-4786</a> to set up an inspection and a free estimate for your home or building.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you offer free estimates?</span></summary><div class="gx-faq__a"><p>Yes. Call <a href="tel:+17186634786">(718) 663-4786</a> to set up an inspection and a free estimate for your home or building. We inspect the roof first, then explain the options before any work is scheduled.</p></div></details>
           <details class="gx-faq__item" name="gx-faqs"><summary><span>How long does a roofing project take?</span></summary><div class="gx-faq__a"><p>It depends on the roof&rsquo;s size and complexity and, for apartment buildings, on roof access and scheduling with management. You get a timeline with the estimate, and we work efficiently without cutting corners.</p></div></details>
           <details class="gx-faq__item" name="gx-faqs"><summary><span>What roofing materials do you use?</span></summary><div class="gx-faq__a"><p>Durable materials suited to city conditions: TPO, EPDM, and modified bitumen (SBS) on flat roofs, and asphalt shingles on pitched roofs. The right choice depends on the building, how the roof is used, and the budget.</p></div></details>
         </div>
         <div class="gx-faq">
-          <details class="gx-faq__item" name="gx-faqs"><summary><span>How do you ensure quality work?</span></summary><div class="gx-faq__a"><p>Trained, licensed, and insured crews, proven installation methods, and close attention to the flashing, seams, and drains where most roofs fail.</p></div></details>
-          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you offer long-term solutions?</span></summary><div class="gx-faq__a"><p>Yes. We focus on durability and performance, so the roof needs less upkeep and protects the building&rsquo;s value and safety for years.</p></div></details>
-          <details class="gx-faq__item" name="gx-faqs"><summary><span>Why choose Goldenberg Roofing Bronx?</span></summary><div class="gx-faq__a"><p>We focus on Bronx buildings, from row houses and detached homes to apartment buildings and commercial properties, with an office on Davidson Avenue and 35+ years of roofing experience in New York City. We&rsquo;re licensed and insured, open 24/7, and our estimates are free.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>How do you ensure quality work?</span></summary><div class="gx-faq__a"><p>Trained, licensed, and insured crews, proven installation methods, and close attention to the flashing, seams, and drains where most roofs fail. Every job starts with an inspection, so the work fixes the real cause.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Do you offer long-term solutions?</span></summary><div class="gx-faq__a"><p>Yes. We focus on durability and performance, so the roof needs less upkeep and protects the building&rsquo;s value and safety for years. We repair when a repair is enough and recommend a new roof only when the old one has reached the end of its life.</p></div></details>
+          <details class="gx-faq__item" name="gx-faqs"><summary><span>Why choose Goldenberg Roofing Bronx?</span></summary><div class="gx-faq__a"><p>We focus on Bronx buildings, from row houses and detached homes to apartment buildings and commercial properties, with an office on Davidson Avenue and 35+ years of roofing experience in the Bronx. We&rsquo;re licensed and insured, open 24/7, and our estimates are free.</p></div></details>
         </div>
       </div>
     </div>
@@ -304,13 +419,10 @@
           <div class="field"><label for="fq-name">Name</label><input id="fq-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
           <div class="field"><label for="fq-phone">Phone</label><input id="fq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 000-0000" required></div>
         </div>
-        <div class="field-row">
-          <div class="field"><label for="fq-address">Address</label><input id="fq-address" name="address" type="text" autocomplete="street-address" placeholder="Property address, Bronx" required></div>
-          <div class="field"><label for="fq-email">Email</label><input id="fq-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-        </div>
+        <div class="field"><label for="fq-address">Address</label><input id="fq-address" name="address" type="text" autocomplete="street-address" placeholder="Property address, Bronx" required></div>
         <div class="field"><label for="fq-message">How Can We Help?</label><textarea id="fq-message" name="message" rows="3" placeholder="Your question, or the roofing work you need" required></textarea></div>
         <button class="btn btn--solid btn--block" type="submit">Get My Free Estimate</button>
-        <p class="form-callback">We&rsquo;ll call you back within the hour</p>
+        <p class="form-callback"><svg class="form-callback__icon" aria-hidden="true"><use href="#i-phone"/></svg>We&rsquo;ll call you back within the hour</p>
       </form>
     </div>
   </section>
@@ -367,6 +479,166 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "We work across the Bronx, including Kingsbridge, Fordham, University Heights, Riverdale, Morris Heights, Bedford Park, Norwood, Mott Haven, Pelham Bay, Throgs Neck, Parkchester, and Morris Park. Our office is at 2430 Davidson Ave."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between TPO, EPDM, and modified bitumen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "All three are membranes for flat (low-slope) roofs. TPO is a single-ply sheet, EPDM is a rubber membrane, and modified bitumen (SBS) is built up in layers. Each suits different buildings, so we recommend one after the inspection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which flat roof system is right for my building?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It depends on the building, how the roof drains, the rooftop equipment, and how much foot traffic the roof gets. We inspect the roof, then explain the options so you can choose with clear information."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does water pond on my flat roof?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Water that stands after rain usually means the roof is not draining the way it should, from blocked drains, sagging insulation, or a worn membrane. We find the cause and correct the drainage so water runs off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a flat roof last in the Bronx?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most flat roofing systems last 10 to 20 years when properly installed and maintained. Regular inspections, clear drains, and quick repairs to flashing and seams help a flat roof last longer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you apply reflective roof coatings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A white reflective coating can finish a flat roof and the ductwork on it, as in our recent projects. We check the membrane underneath first, because a coating cannot fix a roof that is already failing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Bronx homes have shingle roofs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pitched shingle roofs appear on detached homes, dormers, and smaller houses, in neighbourhoods such as Riverdale and Pelham Bay. Most Bronx row houses and apartment buildings have flat roofs instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What shingles do you install?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Asphalt and architectural shingles, installed over new underlayment with the ventilation and sealing done right. We help you choose the shingle that suits the house and the budget."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can you replace a few shingles instead of the whole roof?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Often, yes. When the damage is in one area, we replace the damaged shingles and reseal the flashing around them. If the whole roof is worn, we explain why a replacement is the better long-term answer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does ventilation matter on a shingle roof?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Without enough ventilation, heat and moisture build up under the roof and wear out the shingles and underlayment faster. We check the ventilation as part of every shingle roof job and correct it where needed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does Bronx weather affect shingle roofs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Snow, ice, high winds, and freeze-thaw cycles loosen shingles and open gaps at the flashing over time. An inspection after a hard winter or a big storm catches lifted or missing shingles before they let water in."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is a new roof better than another repair?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When leaks keep coming back, the membrane or shingles are worn across the whole roof, or the deck underneath is damaged. Isolated damage can usually be repaired, and the inspection tells you which one your roof needs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens during a roof replacement?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We remove the worn roofing, check and repair the deck, replace wet or damaged insulation, and install the new system with flashing at every edge, drain, parapet, and bulkhead. The roof is left tidy at the end of each day."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you remove the old roof down to the deck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On a full replacement, yes. A tear-off lets us find and fix damage hidden under old layers, which is common on older Bronx buildings, so the new roof sits on a sound, dry base."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can you replace the roof while people live in the building?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Most Bronx roofs sit above people who live and work there. We plan roof access, work hours, and debris removal with the owner or manager so residents and tenants are disrupted as little as possible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you take away the old roofing and debris?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Hoisting, removing the old roofing, and debris removal are planned up front with the building and included in the scope. We leave the roof and the street clean when the job is done."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What commercial roofs do you work on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Roofs on stores, offices, and mixed-use buildings across the Bronx, including storefronts with apartments above. Most are flat roofs with rooftop equipment, drains, and parapets to seal around."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can you work around my business hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. We plan roof access and work hours around your business, your tenants, and your deliveries, so daily operations are disrupted as little as possible while the roof is done."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you work with owners and property managers on commercial buildings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You get one point of contact for managing agents, supers, and owners, plus clear written scopes and schedules that everyone can review before work starts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do you handle HVAC units and rooftop equipment?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rooftop equipment, foot traffic, and weather wear down membranes. We keep the flashing at HVAC curbs, ductwork, bulkheads, and drains watertight, because that is where commercial roofs usually leak."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you maintain commercial roofs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Routine inspections, clearing drains, and resealing the flashing around equipment extend the life of a commercial roof and catch small problems before they reach the business below."
    }
   },
   {
@@ -446,7 +718,7 @@
    "name": "Do you inspect the roof before recommending repairs?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. We inspect first so the roof repair fixes the actual cause of the problem, not just the symptom. You get clear options based on what we find."
+    "text": "Yes. We inspect first so the roof repair fixes the actual cause of the problem, not just the symptom. You get clear options based on what we find, whether that is a targeted repair or a new roof."
    }
   },
   {
@@ -463,6 +735,46 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Yes. Routine maintenance, such as clearing drains, resealing flashing, and fixing small wear, extends the life of flat roofs and shingle roofs and reduces long-term repair costs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I do if my roof is leaking right now?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Call (718) 663-4786. We’re open 24/7. Move valuables away from the leak and catch the water if you can, and we’ll talk through the emergency repair and the next step with you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you repair storm and wind damage?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. We repair storm damage, wind damage, and unexpected roof failures, and we’re open 24/7. After severe weather, an inspection shows whether the flashing, shingles, or membrane were damaged, even if nothing leaks yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does my roof only leak in heavy rain?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Heavy rain tests a roof’s weak points: the flashing, the seams, the drains, and any spot where water ponds. A leak that shows only in hard rain usually means one of these is starting to fail, and it is easier to fix early."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a leak appear far from where the roof is damaged?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Water can run along the deck, beams, or pipes before it drips through a ceiling, so the stain is not always under the damage. We trace each leak to its source before we repair it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can snow and ice damage a flat roof?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Snow and ice that sit on the roof, plus freeze-thaw cycles, open seams and crack the flashing over time. Keeping the drains clear and inspecting the roof after a hard winter limits the damage."
    }
   },
   {
@@ -502,7 +814,7 @@
    "name": "Do you install and repair siding?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Along with roofing, we install and repair siding, gutters, and masonry, so the walls of your home or building stay dry from the roof down."
+    "text": "Yes. Along with roofing, we install and repair siding, gutters, and masonry, so the walls of your home or building stay dry from the roof down. Good siding keeps moisture and wind out of the walls and helps the building hold its heat."
    }
   },
   {
@@ -510,7 +822,7 @@
    "name": "Can masonry problems affect safety?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Loose or cracked masonry on parapets and walls can put people below and the structure at risk, so timely repairs are essential."
+    "text": "Yes. Loose or cracked masonry on parapets and walls can put people below and the structure at risk, so timely repairs are essential. We check parapets, chimneys, and coping along with the roof and point out anything loose."
    }
   },
   {
@@ -518,7 +830,7 @@
    "name": "Do you offer free estimates?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Call (718) 663-4786 to set up an inspection and a free estimate for your home or building."
+    "text": "Yes. Call (718) 663-4786 to set up an inspection and a free estimate for your home or building. We inspect the roof first, then explain the options before any work is scheduled."
    }
   },
   {
@@ -542,7 +854,7 @@
    "name": "How do you ensure quality work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Trained, licensed, and insured crews, proven installation methods, and close attention to the flashing, seams, and drains where most roofs fail."
+    "text": "Trained, licensed, and insured crews, proven installation methods, and close attention to the flashing, seams, and drains where most roofs fail. Every job starts with an inspection, so the work fixes the real cause."
    }
   },
   {
@@ -550,7 +862,7 @@
    "name": "Do you offer long-term solutions?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. We focus on durability and performance, so the roof needs less upkeep and protects the building’s value and safety for years."
+    "text": "Yes. We focus on durability and performance, so the roof needs less upkeep and protects the building’s value and safety for years. We repair when a repair is enough and recommend a new roof only when the old one has reached the end of its life."
    }
   },
   {
@@ -558,7 +870,7 @@
    "name": "Why choose Goldenberg Roofing Bronx?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "We focus on Bronx buildings, from row houses and detached homes to apartment buildings and commercial properties, with an office on Davidson Avenue and 35+ years of roofing experience in New York City. We’re licensed and insured, open 24/7, and our estimates are free."
+    "text": "We focus on Bronx buildings, from row houses and detached homes to apartment buildings and commercial properties, with an office on Davidson Avenue and 35+ years of roofing experience in the Bronx. We’re licensed and insured, open 24/7, and our estimates are free."
    }
   }
  ]
@@ -572,7 +884,7 @@
     <div class="bkf__brand">
       <a class="bkf__logo" href="goldenberg-bronx.html" aria-label="Goldenberg Roofing Bronx home"><img src="images/gb-bronx/goldenberg-roofing-bronx-logo.jpg" alt="Goldenberg Roofing Bronx" width="476" height="273" loading="lazy"></a>
       <div class="bkf__brandtext">
-        <p class="bkf__about">Goldenberg Roofing Bronx is a licensed and insured roofing contractor with 35+ years of experience in New York City. We repair, replace, and install flat and shingle roofs for Bronx homes, apartment buildings, and commercial properties, with free estimates and 24/7 service.</p>
+        <p class="bkf__about">Goldenberg Roofing Bronx is a licensed and insured roofing contractor with 35+ years of experience in the Bronx. We repair, replace, and install flat and shingle roofs for Bronx homes, apartment buildings, and commercial properties, with free estimates and 24/7 service.</p>
         <a class="btn btn--white bkf__cta" href="goldenberg-bronx-contact.html">Get a Free Estimate</a>
       </div>
     </div>
@@ -594,8 +906,6 @@
         <li><a href="goldenberg-bronx.html#services">Siding</a></li>
         <li><a href="goldenberg-bronx.html#services">Gutters</a></li>
         <li><a href="goldenberg-bronx.html#services">Masonry</a></li>
-        <li><a href="goldenberg-bronx.html#compare">Roof Systems</a></li>
-        <li><a href="goldenberg-bronx.html#areas">Areas We Serve</a></li>
       </ul>
     </nav>
 
@@ -616,7 +926,10 @@
       <ul class="bkf__badges" aria-label="Find our reviews">
         <li class="bkf__rating">
           <img src="images/Google__G__logo.svg.webp" alt="Google" width="28" height="28" loading="lazy" decoding="async">
-          <span class="gx-greview"><span class="gx-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gx-greview__label">Reviews</span><span class="bkf__sr">Read our Google reviews</span></span>
+          <span class="gx-greview"><strong>5.0</strong><span class="gx-greview__star" aria-hidden="true">&#9733;</span><span class="gx-greview__label">Google</span></span>
+        </li>
+        <li class="bkf__yelp">
+          <img src="images/yelp-badge.png" alt="People love us on Yelp" width="540" height="539" loading="lazy" decoding="async">
         </li>
         <li class="bkf__licensed">
           <span class="bkf__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
@@ -662,7 +975,7 @@
 
 </footer>
 
-<script src="js/goldenberg-bronx.js?v=1" defer></script>
-<script src="js/goldenberg-bronx-faqs.js?v=1" defer></script>
+<script src="js/goldenberg-bronx.js?v=2" defer></script>
+<script src="js/goldenberg-bronx-faqs.js?v=2" defer></script>
 </body>
 </html>

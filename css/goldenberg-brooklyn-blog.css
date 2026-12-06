@@ -166,3 +166,10 @@ a.gk-bl-ask__fact:hover { border-color: #fff; color: #fff; background: rgba(5, 1
   .gk-bl-ask__fact small { font-size: 12.5px; }
   .gk-bl-ask .gk-actions .gk-btn { flex: 1 1 100%; }
 }
+
+
+/* Sean's call, Nov 27: Brooklyn posts only, so three topics; on phones a
+   "Swipe to see more" line sits under the sideways chip row when it scrolls. */
+.gk-bl-topics .gk-swipe-hint { align-self: stretch; margin: 0; }
+/* "We inspect it and send a free itemized estimate." stays on one line. */
+.gk-bl-cta .gk-cta-band__text { max-width: none; }

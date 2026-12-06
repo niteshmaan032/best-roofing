@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="preload" as="image" href="https://bestroofingnyc.com/wp-content/uploads/2021/02/27.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/goldenberg-bronx.css?v=4">
+  <link rel="stylesheet" href="css/goldenberg-bronx.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -108,8 +108,8 @@
     </nav>
 
     <div class="header__cta">
-      <a class="btn btn--solid header__btn" href="tel:+17186634786" aria-label="Call (718) 663-4786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="btn__label">Call (718) 663-4786</span></a>
-      <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <a class="btn btn--solid header__btn" href="tel:+17186634786" aria-label="Call (718) 663-4786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="btn__label">Call<span class="btn__num"> (718) 663-4786</span></span></a>
+      <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-btn__word">Menu</span></button>
     </div>
   </div>
 
@@ -143,7 +143,7 @@
       </ul>
       <div class="drawer__actions">
         <a class="btn btn--navy btn--solid" href="goldenberg-bronx-contact.html">Free Estimate</a>
-        <a class="btn btn--solid" href="tel:+17186634786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>(718) 663-4786</a>
+        <a class="btn btn--solid" href="tel:+17186634786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (718) 663-4786</a>
       </div>
     </nav>
   </div>
@@ -154,9 +154,9 @@
   <!-- ===== Hero: crossfading job photos under a navy overlay; copy + badges left, estimate card right ===== -->
   <section class="gx-shero gx-dark" id="hero" aria-labelledby="hero-title">
     <div class="gx-shero__visual" aria-hidden="true">
-      <img class="gx-shero__slide is-active" src="https://bestroofingnyc.com/wp-content/uploads/2021/02/27.jpg" alt="Goldenberg crew tearing old roofing off a flat roof" width="1000" height="750" fetchpriority="high">
+      <img class="gx-shero__slide is-active" src="https://bestroofingnyc.com/wp-content/uploads/2021/02/27.jpg" alt="Goldenberg Roofing Bronx crew tearing old roofing off a flat roof" width="1000" height="750" fetchpriority="high">
       <img class="gx-shero__slide" src="https://bestroofingnyc.com/wp-content/uploads/2021/02/o.jpg" alt="Roofers in hard hats installing a new plywood roof deck" width="1000" height="750" loading="lazy">
-      <img class="gx-shero__slide" src="https://bestroofingnyc.com/wp-content/uploads/2021/02/11-1.jpg" alt="Goldenberg roofing crew lined up on a flat roof" width="1000" height="1000" loading="lazy">
+      <img class="gx-shero__slide" src="https://bestroofingnyc.com/wp-content/uploads/2021/02/11-1.jpg" alt="Goldenberg Roofing Bronx crew lined up on a flat roof" width="1000" height="1000" loading="lazy">
     </div>
     <div class="container gx-shero__inner">
       <div class="gx-shero__copy">
@@ -169,7 +169,7 @@
           <a class="btn btn--solid" href="tel:+17186634786"><svg class="btn__icon" aria-hidden="true"><use href="#i-phone"/></svg>Call (718) 663-4786</a>
         </div>
         <ul class="gx-shero__proof" aria-label="Why Bronx property owners call us">
-          <li class="rating-mark"><img src="images/Google__G__logo.svg.webp" alt="Google" width="28" height="28"><span class="gx-greview"><span class="gx-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gx-greview__label">Reviews</span></span></li>
+          <li class="rating-mark"><img src="images/Google__G__logo.svg.webp" alt="Google" width="28" height="28"><span class="gx-greview"><strong>5.0</strong><span class="gx-greview__star" aria-hidden="true">&#9733;</span><span class="gx-greview__label">Google</span></span></li>
           <li class="gx-shero__stat"><strong>35+ Years</strong><small>Roofing experience</small></li>
           <li class="gx-shero__stat"><strong>Licensed</strong><small>&amp; insured</small></li>
         </ul>
@@ -181,13 +181,10 @@
           <div class="field"><label for="hf-name">Name</label><input id="hf-name" name="name" type="text" autocomplete="name" placeholder="Full name" required></div>
           <div class="field"><label for="hf-phone">Phone</label><input id="hf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 000-0000" required></div>
         </div>
-        <div class="field-row">
-          <div class="field"><label for="hf-address">Address</label><input id="hf-address" name="address" type="text" autocomplete="street-address" placeholder="Property address, Bronx" required></div>
-          <div class="field"><label for="hf-email">Email</label><input id="hf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-        </div>
+        <div class="field"><label for="hf-address">Address</label><input id="hf-address" name="address" type="text" autocomplete="street-address" placeholder="Property address, Bronx" required></div>
         <div class="field"><label for="hf-message">How Can We Help?</label><textarea id="hf-message" name="message" rows="3" placeholder="Roof leak, flat roof replacement, or something else?" required></textarea></div>
         <button class="btn btn--solid btn--block" type="submit">Get My Free Estimate</button>
-        <p class="form-callback">We&rsquo;ll call you back within the hour</p>
+        <p class="form-callback"><svg class="form-callback__icon" aria-hidden="true"><use href="#i-phone"/></svg>We&rsquo;ll call you back within the hour</p>
       </form>
     </div>
   </section>
@@ -224,7 +221,7 @@
   <section class="gx-section gx-about" id="about" aria-labelledby="about-title">
     <div class="container gx-ab">
       <div class="gx-ab__media">
-        <div class="gx-ab__frame"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.12.14-PM.jpeg" alt="Goldenberg roofing crew in branded hoodies on a finished flat roof" width="719" height="554" loading="lazy"></div>
+        <div class="gx-ab__frame"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.12.14-PM.jpeg" alt="Goldenberg Roofing Bronx crew in branded hoodies on a finished flat roof" width="719" height="554" loading="lazy"></div>
         <p class="gx-ab__badge"><strong>35+ Years</strong><span>of roofing experience</span></p>
       </div>
       <div class="gx-ab__copy">
@@ -269,7 +266,7 @@
           </div>
         </li>
         <li class="gx-svx__card">
-          <div class="gx-svx__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.12.16-PM-e1618389790959.jpeg" alt="Goldenberg roofers in branded hoodies working on a shingle roof" width="1200" height="900" loading="lazy"></div>
+          <div class="gx-svx__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.12.16-PM-e1618389790959.jpeg" alt="Goldenberg Roofing Bronx roofers in branded hoodies working on a shingle roof" width="1200" height="900" loading="lazy"></div>
           <div class="gx-svx__body">
             <span class="gx-svx__no" aria-hidden="true">02</span>
             <h3 class="gx-svx__title">Shingle Roofing</h3>
@@ -317,7 +314,7 @@
           <h3 class="gx-svx__helptitle">Not sure which service you need?</h3>
           <p class="gx-svx__helptext">We inspect the roof and give you a free estimate.</p>
           <a class="btn btn--white btn--sm btn--block" href="goldenberg-bronx-contact.html">Get a Free Estimate</a>
-          <a class="gx-svx__phone" href="tel:+17186634786"><svg aria-hidden="true"><use href="#i-phone"/></svg>(718) 663-4786</a>
+          <a class="gx-svx__phone" href="tel:+17186634786"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (718) 663-4786</a>
         </li>
       </ol>
       <p class="swipe-hint" aria-hidden="true">&larr; Swipe to see more &rarr;</p>
@@ -411,7 +408,7 @@
   <section class="gx-section gx-section--navy gx-dark gx-commercial" id="commercial" aria-labelledby="commercial-title">
     <div class="container gx-commercial__inner">
       <figure class="gx-commercial__media">
-        <img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/36.jpg" alt="Goldenberg crew working on the flat roof of a commercial building" width="1000" height="750" loading="lazy">
+        <img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/36.jpg" alt="Goldenberg Roofing Bronx crew working on the flat roof of a commercial building" width="1000" height="750" loading="lazy">
         <figcaption>Commercial flat roofing</figcaption>
       </figure>
       <div class="gx-commercial__copy">
@@ -458,7 +455,7 @@
       <div class="gx-head gx-head--split">
         <div>
           <p class="gx-kicker">Areas we serve</p>
-          <h2 class="gx-title" id="areas-title">Roofing Across the Bronx, Riverdale to Throgs Neck</h2>
+          <h2 class="gx-title" id="areas-title">Roofing Across the Bronx from Riverdale to Throgs Neck</h2>
         </div>
         <p class="gx-lede">Our office is on Davidson Avenue, and our crews work in neighbourhoods across the borough, from Riverdale to Mott Haven and Throgs Neck.</p>
       </div>
@@ -522,7 +519,7 @@
       </div>
 
       <div class="gx-faq gx-faqhome__list">
-        <details class="gx-faq__item" name="gx-home-faq" open><summary>Who is a reliable roofing contractor in the Bronx?</summary><div class="gx-faq__a"><p>Goldenberg Roofing Bronx is a licensed and insured roofing contractor with more than 35 years of roofing experience in New York City, from flat roofs on row houses and apartment buildings to commercial properties.</p></div></details>
+        <details class="gx-faq__item" name="gx-home-faq" open><summary>Who is a reliable roofing contractor in the Bronx?</summary><div class="gx-faq__a"><p>Goldenberg Roofing Bronx is a licensed and insured roofing contractor with more than 35 years of roofing experience in the Bronx, from flat roofs on row houses and apartment buildings to commercial properties.</p></div></details>
         <details class="gx-faq__item" name="gx-home-faq"><summary>What roofing services do you provide in the Bronx?</summary><div class="gx-faq__a"><p>Roof repair, roof replacement, flat roofing, shingle roofing, and commercial roofing, plus siding, gutters, and masonry.</p></div></details>
         <details class="gx-faq__item" name="gx-home-faq"><summary>Do you specialize in flat roofing?</summary><div class="gx-faq__a"><p>Yes. Flat roofing is our core service because most Bronx row houses and apartment buildings have flat roofs. We install and repair TPO, EPDM, and modified bitumen systems.</p></div></details>
         <details class="gx-faq__item" name="gx-home-faq"><summary>How often should a roof be inspected in the Bronx?</summary><div class="gx-faq__a"><p>At least once a year and after major storms. Regular inspections catch small issues like cracks, drainage problems, or damaged flashing before they become larger, more expensive repairs.</p></div></details>
@@ -540,8 +537,9 @@
           <p class="gx-kicker">Testimonials</p>
           <h2 class="gx-title" id="reviews-title">What Our Bronx Customers Say</h2>
         </div>
-        <ul class="gx-badges" aria-label="Find our reviews">
-          <li class="gx-badge"><img src="images/Google__G__logo.svg.webp" alt="Google" width="28" height="28" loading="lazy"><span class="gx-greview"><span class="gx-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gx-greview__label">Reviews</span></span></li>
+        <ul class="gx-badges" aria-label="Our review ratings">
+          <li class="gx-badge gx-badge--rate"><img src="images/Google__G__logo.svg.webp" alt="" width="28" height="28" loading="lazy"><span><strong>Google</strong><span class="gx-badge__rate"><b>5.0</b><span class="gx-badge__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="sr-only"> out of 5 stars</span></span></span></li>
+          <li class="gx-badge gx-badge--rate"><img src="images/yelp-badge.png" alt="" width="28" height="28" loading="lazy"><span><strong>Yelp</strong><span class="gx-badge__rate"><b>5.0</b><span class="gx-badge__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="sr-only"> out of 5 stars</span></span></span></li>
         </ul>
       </div>
       <!-- Trustindex widget (Google reviews), from Nitesh Nov 27 -->
@@ -550,7 +548,7 @@
         <div class="gx-ti-fallback">
           <span class="gx-ti-fallback__logo"><img src="images/Google__G__logo.svg.webp" alt="Google" width="30" height="30" loading="lazy"></span>
           <div>
-            <p class="gx-ti-fallback__title"><span class="gx-greview"><span class="gx-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gx-greview__label">Reviews</span></span></p>
+            <p class="gx-ti-fallback__title"><span class="gx-greview"><strong>5.0</strong><span class="gx-greview__star" aria-hidden="true">&#9733;</span><span class="gx-greview__label">Google</span></span></p>
             <p class="gx-ti-fallback__text">See what Bronx property owners say about Goldenberg Roofing Bronx.</p>
           </div>
           <a class="btn btn--navy btn--solid" href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Bronx+2430+Davidson+Ave" target="_blank" rel="noopener">Read our Google reviews</a>
@@ -565,14 +563,14 @@
       <div class="gx-contact__info">
         <p class="gx-kicker">Free estimate</p>
         <h2 class="gx-title" id="contact-title">Get In Touch</h2>
-        <p class="gx-lede">Tell us about the roof and the building. We&rsquo;ll walk you through the options and the next step.</p>
+        <p class="gx-lede">Tell us about the roof and the building. We&rsquo;ll walk you through the options.</p>
         <ul class="gx-details gx-details--row">
           <li><span class="gx-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><div><p class="gx-details__label">Call</p><p class="gx-details__value gx-details__value--lg"><a href="tel:+17186634786">(718) 663-4786</a></p></div></li>
           <li><span class="gx-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><p class="gx-details__label">Office</p><p class="gx-details__value"><a href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Bronx+2430+Davidson+Ave" target="_blank" rel="noopener">2430 Davidson Ave., 2nd Fl, Bronx, NY 10468</a></p></div></li>
           <li><span class="gx-ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><div><p class="gx-details__label">Hours</p><p class="gx-details__value">Monday – Sunday<br>Open 24 hours</p></div></li>
         </ul>
         <div class="gx-contact__map">
-          <iframe title="Map showing Goldenberg Roofing Bronx at 2430 Davidson Ave, Bronx" src="https://www.google.com/maps?q=2430%20Davidson%20Ave%2C%20Bronx%2C%20NY%2010468&amp;t=m&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe title="Map showing Goldenberg Roofing Bronx at 2430 Davidson Ave, Bronx" src="https://maps.google.com/maps?q=Goldenberg%20Roofing%20Bronx%2C%202430%20Davidson%20Ave%2C%20Bronx%2C%20NY%2010468&amp;t=m&amp;z=12&amp;output=embed&amp;iwloc=near" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
 
@@ -583,13 +581,10 @@
           <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
           <div class="field"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 000-0000" required></div>
         </div>
-        <div class="field-row">
-          <div class="field"><label for="cf-address">Address</label><input id="cf-address" name="address" type="text" autocomplete="street-address" placeholder="Property address, Bronx" required></div>
-          <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-        </div>
+        <div class="field"><label for="cf-address">Address</label><input id="cf-address" name="address" type="text" autocomplete="street-address" placeholder="Property address, Bronx" required></div>
         <div class="field"><label for="cf-message">How Can We Help?</label><textarea id="cf-message" name="message" rows="4" placeholder="Tell us about the roof or siding work" required></textarea></div>
         <button class="btn btn--solid btn--block" type="submit">Get My Free Estimate</button>
-        <p class="form-callback">We&rsquo;ll call you back within the hour</p>
+        <p class="form-callback"><svg class="form-callback__icon" aria-hidden="true"><use href="#i-phone"/></svg>We&rsquo;ll call you back within the hour</p>
       </form>
     </div>
   </section>
@@ -603,7 +598,7 @@
     <div class="bkf__brand">
       <a class="bkf__logo" href="goldenberg-bronx.html" aria-label="Goldenberg Roofing Bronx home"><img src="images/gb-bronx/goldenberg-roofing-bronx-logo.jpg" alt="Goldenberg Roofing Bronx" width="476" height="273" loading="lazy"></a>
       <div class="bkf__brandtext">
-        <p class="bkf__about">Goldenberg Roofing Bronx is a licensed and insured roofing contractor with 35+ years of experience in New York City. We repair, replace, and install flat and shingle roofs for Bronx homes, apartment buildings, and commercial properties, with free estimates and 24/7 service.</p>
+        <p class="bkf__about">Goldenberg Roofing Bronx is a licensed and insured roofing contractor with 35+ years of experience in the Bronx. We repair, replace, and install flat and shingle roofs for Bronx homes, apartment buildings, and commercial properties, with free estimates and 24/7 service.</p>
         <a class="btn btn--white bkf__cta" href="goldenberg-bronx-contact.html">Get a Free Estimate</a>
       </div>
     </div>
@@ -625,8 +620,6 @@
         <li><a href="goldenberg-bronx.html#services">Siding</a></li>
         <li><a href="goldenberg-bronx.html#services">Gutters</a></li>
         <li><a href="goldenberg-bronx.html#services">Masonry</a></li>
-        <li><a href="goldenberg-bronx.html#compare">Roof Systems</a></li>
-        <li><a href="goldenberg-bronx.html#areas">Areas We Serve</a></li>
       </ul>
     </nav>
 
@@ -647,7 +640,10 @@
       <ul class="bkf__badges" aria-label="Find our reviews">
         <li class="bkf__rating">
           <img src="images/Google__G__logo.svg.webp" alt="Google" width="28" height="28" loading="lazy" decoding="async">
-          <span class="gx-greview"><span class="gx-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gx-greview__label">Reviews</span><span class="bkf__sr">Read our Google reviews</span></span>
+          <span class="gx-greview"><strong>5.0</strong><span class="gx-greview__star" aria-hidden="true">&#9733;</span><span class="gx-greview__label">Google</span></span>
+        </li>
+        <li class="bkf__yelp">
+          <img src="images/yelp-badge.png" alt="People love us on Yelp" width="540" height="539" loading="lazy" decoding="async">
         </li>
         <li class="bkf__licensed">
           <span class="bkf__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
@@ -693,6 +689,6 @@
 
 </footer>
 
-<script src="js/goldenberg-bronx.js?v=1" defer></script>
+<script src="js/goldenberg-bronx.js?v=2" defer></script>
 </body>
 </html>

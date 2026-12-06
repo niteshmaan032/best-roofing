@@ -644,3 +644,11 @@
   .ab-cta__actions .pill { width: 100%; }
   .ab-cta__photo { min-height: 11rem; }
 }
+
+/* Nov 27 call: "View All Projects" centred under the four photos, and the
+   section heading takes the full company name over two lines. */
+.ab-work__more { display: flex; justify-content: center; margin-top: clamp(1.125rem, .9rem + .8vw, 1.625rem); }
+.ab-work .work__head--split .h2 { max-width: none; }
+.ab-work__line { display: block; }
+/* Centred button rows keep their centring now that the pair is a grid. */
+.ab-expect__actions.eq-pair { margin-inline: auto; }

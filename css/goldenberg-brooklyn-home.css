@@ -174,3 +174,15 @@
   .gk-contact-list--split { grid-template-columns: minmax(0, 1fr); }
   .gk-contact__map--tall { height: 380px; min-height: 380px; }
 }
+
+
+/* Sean, Nov 27 ---------------------------------------------------------------- */
+/* Service cards: only the service name links to its page; a bordered
+   "Get a Free Estimate" button under each card goes to the contact page. */
+.gk-home-services .gk-card__title a { color: var(--gk-ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 2px; transition: color .18s ease, text-decoration-color .18s ease; }
+.gk-home-services .gk-card__title a:hover { color: var(--gk-blue); text-decoration-color: var(--gk-yellow); }
+.gk-home-services .gk-card__foot { padding-top: 14px; }
+.gk-home-services .gk-card__foot .gk-btn { min-height: 44px; }
+
+/* Open 24/7 photo banner: content sits a little higher than dead centre. */
+main > .gk-photo-banner { padding-block: clamp(1.25rem, .9rem + 1.2vw, 1.75rem) clamp(3rem, 2.2rem + 2.4vw, 4.5rem); }

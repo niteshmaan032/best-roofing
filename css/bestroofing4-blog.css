@@ -318,3 +318,9 @@
   .bcard:hover { transform: none; }
   .bcard:hover .bcard__media img { transform: none; }
 }
+
+/* Nov 27 call: the two CTA buttons sit in their own equal-width pair inside the navy panel. */
+.bcta__pair { gap: .85rem; }
+@media (max-width: 40em) {
+  .bcta__pair { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+}

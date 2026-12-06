@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Goldenberg Roofing NYC — portal pages (Nov 27 call)
+   bestroofing4-roofing-services.html and bestroofing4-neighborhoods.html.
+   Both are built from the About page's sections (hero, credential cards,
+   service cards, map + office, closing CTA), so this sheet loads after
+   css/bestroofing4.css and css/bestroofing4-about.css and only adds the
+   pieces those pages need. Every new component is prefixed "pt-".
+   ========================================================================== */
+
+/* The first section under the hero clears the hanging credential cards. */
+.page-portal .pt-first.section { padding-top: calc(var(--ab-pad) + var(--ab-cred-h) / 2 + .5rem); }
+
+/* Section backgrounds alternate: white > grey > navy CTA card on grey. */
+.page-portal .pt-more,
+.page-portal .pt-office { background: var(--surface-2); }
+.page-portal .pt-areas { background: var(--white); }
+.page-portal .ab-cta { background: var(--white); }
+
+/* Service cards: the About page card, plus a small action line. */
+.pt-svc { height: 100%; }
+.pt-svc__more {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: .35rem;
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 800;
+}
+.pt-svc__more i { font-size: .75rem; transition: transform var(--fast) var(--ease); }
+.pt-svc:hover .pt-svc__more i { transform: translateX(4px); }
+/* The card's own arrow would repeat the action line. */
+.pt-svc .ab-svc__go { display: none; }
+
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Neighborhoods: one white card per part of Manhattan. */
+.pt-areas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-area {
+  display: grid;
+  align-content: start;
+  gap: .875rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--yellow);
+  border-radius: var(--r-lg);
+  background: var(--white);
+}
+.pt-area__title {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0;
+  color: var(--blue-night);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+.pt-area__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-area__list li {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pt-area__list i { color: var(--blue); font-size: .75rem; }
+
+.pt-area--cta {
+  border-color: transparent;
+  border-top-color: var(--yellow);
+  background: var(--blue-night);
+  color: var(--white);
+}
+.pt-area--cta .pt-area__title { color: var(--white); }
+.pt-area--cta p { margin: 0; color: rgba(255, 255, 255, .84); font-size: .9375rem; line-height: 1.6; }
+.pt-area__actions { display: grid; gap: .6rem; margin-top: .25rem; }
+.pt-area__actions .pill { width: 100%; }
+
+.pt-boroughs {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  margin: 1.125rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pt-boroughs i { margin-top: .25rem; color: var(--blue); }
+
+/* Map + office: full width on this page. */
+.pt-office .ab-areas__place { grid-template-rows: minmax(340px, 1fr) auto; }
+.pt-office .ab-areas__map { min-height: 340px; }
+
+/* Tablets */
+@media (max-width: 68em) {
+  .pt-grid,
+  .pt-areas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones */
+@media (max-width: 40em) {
+  .pt-grid,
+  .pt-areas__grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .pt-area { padding: 1rem; }
+  .pt-area__list li { font-size: .8125rem; padding: .4rem .65rem; }
+  .pt-boroughs { padding: .9rem 1rem; font-size: .9375rem; }
+  .pt-office .ab-areas__place { grid-template-rows: minmax(280px, 1fr) auto; }
+  .pt-office .ab-areas__map { min-height: 280px; }
+}

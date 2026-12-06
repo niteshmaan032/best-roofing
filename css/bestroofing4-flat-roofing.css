@@ -523,3 +523,6 @@
   .fr-lightbox__img { max-height: calc(100svh - 12rem); }
   .fr-cta__facts { gap: .5rem 1rem; }
 }
+
+/* Nov 27 call: the Google line reads "5.0 ★ Google" in near-black, no count. */
+.fr-trust__google span, .fr-why__badges span { color: var(--ink); }

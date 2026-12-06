@@ -126,7 +126,7 @@
 .gx-abt-faq__inner { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: var(--col-gap); align-items: start; }
 .gx-abt-faq__head { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .gx-abt-faq__head .gx-lede { margin-bottom: var(--space-4); }
-.gx-abt-faq__call { font-size: 1.25rem; }
+.gx-abt-faq__call { font-size: 1.25rem; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }   /* Sean, Nov 27: underlined without a hover */
 .gx-abt-faq__call svg { stroke: var(--brand-ink); }
 
 /* Short laptop screens (1366 x 650): hero copy tightens so the hero fits. -- */

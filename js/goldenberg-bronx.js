@@ -141,8 +141,10 @@
   });
 
   /* ---------- Forms: inline validation + thank-you ----------
-     Every form.quote-card: all fields required (name, phone, address, email,
-     message). A valid submit replaces the fields with a thank-you note. */
+     Every form.quote-card: name, phone, address, and message are required.
+     Only the contact page form has an Email field (Sean, Nov 27 call); it is
+     checked only where it exists. A valid submit replaces the fields with a
+     thank-you note. */
   function setError(field, msg) {
     var wrap = field.closest('.field'); if (!wrap) return;
     var err = wrap.querySelector('.field-error');

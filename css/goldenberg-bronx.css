@@ -81,7 +81,7 @@
   --grey-100: #E5E9EF;
   --grey-200: #CED6E0;
   --grey-400: #8B96A6;     /* placeholders, disabled */
-  --grey-600: #566273;     /* muted body text (5.9:1 on white) */
+  --grey-600: #2C3848;     /* muted body text; Sean, Nov 27: grey copy reads as black (was #566273) */
   --grey-800: #1F2B3A;     /* body text */
 
   /* Semantic aliases: use these in components. */
@@ -332,7 +332,7 @@ svg { display: inline-block; }
      <button class="btn btn--solid btn--block">Get My Free Estimate</button>
      <p class="form-callback">We’ll call you back within the hour</p>
    </form>
-   js/goldenberg-bronx.js validates every form.quote-card (name, phone, email, address).
+   js/goldenberg-bronx.js validates every form.quote-card (name, phone, address, message; email only on the contact page).
    The amber top rule is the card's signature.                              */
 .quote-card {
   display: grid; gap: .8rem;
@@ -510,11 +510,13 @@ svg { display: inline-block; }
 .menu-list a.is-urgent { color: var(--brand-ink); font-weight: 700; }
 .menu-list a.is-urgent svg { stroke: var(--brand-ink); }
 
-.menu-btn { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: #fff; cursor: pointer; }
-.menu-btn span { width: 1.25rem; height: 2px; border-radius: 2px; background: var(--navy); transition: transform .2s, opacity .2s; }
-.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+/* Menu button: three bars plus the word "Menu" (Sean, Nov 27 call, R10). */
+.menu-btn { display: none; align-items: center; justify-content: center; gap: .5rem; height: 2.75rem; padding: 0 .85rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: #fff; color: var(--navy); font-family: var(--font-sans); font-size: 1rem; font-weight: 700; line-height: 1; letter-spacing: .01em; cursor: pointer; }
+.menu-btn__bars { display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+.menu-btn__bars span { display: block; width: 1.25rem; height: 2px; border-radius: 2px; background: var(--navy); transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] .menu-btn__bars span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-btn__bars span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-btn__bars span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .drawer {
   position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain;
   padding: .5rem var(--edge) 1.25rem; border-top: var(--header-line) solid var(--brand); background: #fff; box-shadow: var(--shadow-menu);
@@ -545,11 +547,17 @@ svg { display: inline-block; }
 @media (min-width: 88.01rem) { .drawer { display: none; } }
 @media (max-width: 48rem) {
   .brand img { height: 3.6rem; }
-  /* Mobile: the phone button becomes an amber square icon button. */
-  .header__btn { width: 2.75rem; min-width: 2.75rem; height: 2.75rem; min-height: 2.75rem; padding: 0; }
-  .header__btn .btn__label { display: none; }
-  .header__btn .btn__icon { width: 1.25rem; height: 1.25rem; }
+  /* Mobile: the phone button keeps the word "Call" with the icon; the number hides (Sean, Nov 27, R1). */
+  .header__btn { height: 2.75rem; min-height: 2.75rem; padding: 0 .9rem; gap: .45rem; font-size: 1rem; }
+  .header__btn .btn__num { display: none; }
+  .header__btn .btn__icon { width: 1.15rem; height: 1.15rem; }
   .header__cta { gap: .5rem; }
+}
+@media (max-width: 23rem) {
+  /* Very narrow phones: no room for the word, so the call button is icon-only. */
+  .header__btn { width: 2.75rem; min-width: 2.75rem; padding: 0; }
+  .header__btn .btn__label { display: none; }
+  .menu-btn { padding-inline: .6rem; }
 }
 
 /* 14. Compact page hero (inner pages) ---------------------------------------
@@ -1362,3 +1370,47 @@ form.quote-card > [hidden] { display: none !important; }
 
 /* Footer Google badge: keep the star yellow (a footer rule turned it white). */
 .bkf__rating .gx-greview__star { color: #F9D22C; }
+
+
+/* ==========================================================================
+   21. Sean's Nov 27 call
+   ========================================================================== */
+
+/* Call icon on every "We'll call you back within the hour" line. */
+.form-callback { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+.form-callback__icon { width: .95rem; height: .95rem; flex: none; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Reviews heads: Google 5.0 ★★★★★ and Yelp 5.0 ★★★★★ badges (same style as
+   the other companies). No review counts anywhere: they go stale. */
+.gx-badge--rate { gap: .65rem; padding: .5rem 1.05rem .5rem .7rem; }
+.gx-badge--rate img { width: 1.9rem; height: 1.9rem; flex: none; }
+.gx-badge--rate strong { font-size: .9375rem; line-height: 1.1; }
+.gx-badge__rate { display: flex; align-items: center; gap: .35rem; margin-top: .25rem; color: var(--navy); font-size: .8125rem; line-height: 1; }
+.gx-badge__rate b { font-weight: 800; }
+.gx-badge__stars { color: var(--brand); font-size: .8125rem; letter-spacing: .04em; }
+
+/* Footer: Licensed & Insured icon white instead of yellow (Sean 0:24:27);
+   Yelp logo beside the Google mark. */
+.bkf__licensed .bkf__icon { background: #fff; color: var(--navy); }
+.bkf__yelp img { display: block; }
+
+/* Homepage hero: copy slides up a little (Sean 0:21:21). */
+@media (min-width: 60.01rem) {
+  .page-gx-home .gx-shero__copy { margin-bottom: 3rem; }
+}
+
+/* Homepage "Get In Touch": the lede is one line now; the details row moves up. */
+.page-gx-home .gx-contact__info .gx-details { margin-top: var(--space-4); }
+
+/* R1: a Call button beside a "Get a Free Estimate" button is the same size
+   (the estimate button widens to the Call button's width). Phones already
+   stack them full width. */
+@media (min-width: 40.01rem) {
+  :has(> .btn[href^="tel:"]):has(> .btn[href$="contact.html"]) > .btn:is([href^="tel:"], [href$="contact.html"]) { min-width: 15.25rem; }
+}
+
+/* Small phones: the Google badge sizes to its text so "Google" stays inside the box (Sean, Nov 27) */
+@media (max-width: 26rem) {
+  .page-gx-home .gx-shero__proof { grid-template-columns: max-content repeat(2, minmax(0, 1fr)); }
+  .page-gx-home .gx-shero__proof .rating-mark .gx-greview { gap: .2rem; }
+}

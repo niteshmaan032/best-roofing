@@ -7,6 +7,7 @@
      2. Mobile drawer                 .gk-burger / #gk-drawer
      3. Quote forms                   form[data-gk-form] + [data-gk-form-done]
      4. FAQ one open at a time        details.gk-faq__item[name]
+     5. Swipe hints                   p.gk-swipe-hint[data-gk-swipe-for]
    ========================================================================== */
 (function () {
   'use strict';
@@ -126,8 +127,11 @@
 
 
   /* 3. Quote forms ---------------------------------------------------------
-     Every field is required. Errors appear under the field; a valid form is
-     swapped for the thank-you block that sits right after it. */
+     Every field in the form is required. Errors appear under the field; a
+     valid form is swapped for the thank-you block that sits right after it.
+     Only the fields a form actually has are checked: the homepage and flat
+     roofing forms have no Email field (Sean, Nov 27), so email is never asked
+     for there; the contact page form still has it. */
   (function forms() {
     var forms = $$('form[data-gk-form]');
     if (!forms.length) return;
@@ -195,6 +199,25 @@
         form.reset();
       });
     });
+  }());
+
+
+  /* 5. Swipe hints ---------------------------------------------------------
+     "← Swipe to see more →" (p.gk-swipe-hint[data-gk-swipe-for="row id"])
+     shows only while its row scrolls sideways, so it never sits under a row
+     that already fits. */
+  (function swipeHints() {
+    var hints = $$('[data-gk-swipe-for]');
+    if (!hints.length) return;
+    function update() {
+      hints.forEach(function (hint) {
+        var row = document.getElementById(hint.getAttribute('data-gk-swipe-for'));
+        hint.hidden = !row || row.scrollWidth <= row.clientWidth + 2;
+      });
+    }
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
   }());
 
 

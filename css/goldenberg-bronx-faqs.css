@@ -2,7 +2,7 @@
    Goldenberg Roofing Bronx: FAQ page (goldenberg-bronx-faqs.html)
    Loads after css/goldenberg-bronx.css and only uses its tokens.
    Prefix: gx-faqs-
-   Sections: page hero with live search, numbered contents card, five
+   Sections: page hero with live search, numbered contents card, ten
    numbered topic groups (questions in two ruled columns), "Still have
    questions?" with the estimate form.
    Look: a printed guide. A contents card up top, then each topic opens
@@ -33,6 +33,9 @@
 .gx-faqs-toc__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .gx-faqs-toc__list li { display: flex; min-width: 0; }
 .gx-faqs-toc__list li + li { border-left: 1px solid var(--line); }
+/* Ten topics (Sean, Nov 27): two rows of five. */
+.gx-faqs-toc__list li:nth-child(5n + 1) { border-left: 0; }
+.gx-faqs-toc__list li:nth-child(n + 6) { border-top: 1px solid var(--line); }
 .gx-faqs-toc__link { position: relative; display: flex; flex-direction: column; gap: .35rem; width: 100%; padding: 1.2rem 1.25rem 1.1rem; color: var(--navy); text-decoration: none; transition: background-color .15s; }
 .gx-faqs-toc__link::after { content: ""; position: absolute; left: 1.25rem; bottom: 0; width: 2rem; height: 3px; background: var(--brand); transition: width .25s ease, left .25s ease; }
 .gx-faqs-toc__link:hover { background: var(--amber-50); }

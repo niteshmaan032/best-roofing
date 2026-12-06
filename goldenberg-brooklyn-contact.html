@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="css/goldenberg-brooklyn.css?v=2">
-  <link rel="stylesheet" href="css/goldenberg-brooklyn-contact.css?v=2">
+  <link rel="stylesheet" href="css/goldenberg-brooklyn.css?v=3">
+  <link rel="stylesheet" href="css/goldenberg-brooklyn-contact.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -52,12 +52,6 @@
       "closes": "23:59"
     }],
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Goldenberg+Roofing+Brooklyn+96+Knickerbocker+Ave",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "34",
-      "bestRating": "5"
-    },
     "areaServed": [
       { "@type": "City", "name": "Brooklyn, NY" },
       { "@type": "Place", "name": "Bushwick" },
@@ -70,8 +64,7 @@
       { "@type": "Place", "name": "Flatbush" },
       { "@type": "Place", "name": "Bay Ridge" },
       { "@type": "Place", "name": "Sunset Park" },
-      { "@type": "Place", "name": "Prospect Heights" },
-      { "@type": "Place", "name": "Ridgewood" }
+      { "@type": "Place", "name": "Prospect Heights" }
     ],
     "sameAs": [
       "https://www.facebook.com/goldenbergroofingbrooklyn",
@@ -152,7 +145,7 @@
 
       <div class="gk-header__actions">
         <a class="gk-btn gk-btn--call gk-header__call" href="tel:+17183605527" aria-label="Call Goldenberg Roofing Brooklyn at (718) 360-5527"><svg class="gk-header__call-icon" aria-hidden="true"><use href="#gk-i-phone"/></svg><span class="gk-header__call-label">Call (718) 360-5527</span></a>
-        <button class="gk-burger" type="button" aria-expanded="false" aria-controls="gk-drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <button class="gk-burger" type="button" aria-expanded="false" aria-controls="gk-drawer" aria-label="Open menu"><span class="gk-burger__bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="gk-burger__label">Menu</span></button>
       </div>
 
     </div>
@@ -187,7 +180,7 @@
         </ul>
         <div class="gk-drawer__actions">
           <a class="gk-btn gk-btn--primary" href="#estimate">Free Estimate</a>
-          <a class="gk-btn gk-btn--call" href="tel:+17183605527"><svg class="gk-header__call-icon" aria-hidden="true"><use href="#gk-i-phone"/></svg><span class="gk-tel">(718) 360-5527</span></a>
+          <a class="gk-btn gk-btn--call" href="tel:+17183605527"><svg class="gk-header__call-icon" aria-hidden="true"><use href="#gk-i-phone"/></svg><span class="gk-tel">Call (718) 360-5527</span></a>
         </div>
       </nav>
     </div>
@@ -203,8 +196,8 @@
       <div class="gk-container gk-ct-hero__grid">
         <div class="gk-ct-hero__copy">
           <p class="gk-eyebrow">Contact Goldenberg Roofing Brooklyn</p>
-          <h1 class="gk-ct-hero__title" id="gk-ct-title">Let&rsquo;s talk about your <span class="gk-hl">Brooklyn roof.</span></h1>
-          <p class="gk-ct-hero__sub">Roof repairs, replacements, flat roofing and siding for Brooklyn homes and buildings. Tell us what you need and we&rsquo;ll plan the next step.</p>
+          <h1 class="gk-ct-hero__title" id="gk-ct-title">Let&rsquo;s talk about your <span class="gk-hl gk-hl--plain">Brooklyn roof.</span></h1>
+          <p class="gk-ct-hero__sub">Roof repairs, replacements, flat roofing, and siding for Brooklyn homes and buildings. Tell us what you need and we&rsquo;ll plan the next step.</p>
           <div class="gk-ct-call">
             <span class="gk-ct-call__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
             <div class="gk-ct-call__body">
@@ -214,7 +207,7 @@
           </div>
           <ul class="gk-ct-proof" aria-label="Reviews and credentials">
             <li>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Brooklyn+96+Knickerbocker+Ave" target="_blank" rel="noopener"><img src="images/Google__G__logo.svg.webp" alt="Google" width="18" height="18"><span class="gk-greview"><span class="gk-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gk-greview__label">Reviews</span></span></a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Brooklyn+96+Knickerbocker+Ave" target="_blank" rel="noopener"><img src="images/Google__G__logo.svg.webp" alt="Google" width="18" height="18"><span class="gk-greview"><strong>5.0</strong><span class="gk-greview__star" aria-hidden="true">&#9733;</span><span class="gk-greview__label">Google</span></span></a>
             </li>
             <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Licensed &amp; Insured</span></li>
             <li><i class="fa-regular fa-clock" aria-hidden="true"></i><span>Open 24/7</span></li>
@@ -222,10 +215,11 @@
         </div>
 
         <figure class="gk-ct-hero__photo">
-          <img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.12.14-PM.jpeg" alt="Goldenberg roofers in company hoodies on a finished white flat roof beside a skylight" width="719" height="554" decoding="async">
+          <img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.12.14-PM.jpeg" alt="Goldenberg Roofing Brooklyn roofers in company hoodies on a finished white flat roof beside a skylight" width="719" height="554" decoding="async">
           <figcaption>Roofing for Brooklyn homes &amp; businesses</figcaption>
         </figure>
 
+        <div class="gk-ct-side">
         <div class="gk-quote gk-ct-form" id="estimate">
           <h2 class="gk-quote__title">Get a Free Estimate</h2>
           <p class="gk-ct-form__sub">Tell us a little about your project.</p>
@@ -259,12 +253,18 @@
             </div>
             <button class="gk-btn gk-btn--primary gk-btn--lg gk-btn--block gk-form__submit" type="submit">Request My Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             <p class="gk-form__note"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i>We&rsquo;ll call you back within the hour</p>
+            <p class="gk-ct-form__private"><i class="fa-solid fa-lock" aria-hidden="true"></i>Your information stays private.</p>
           </form>
           <div class="gk-quote__done" role="status" tabindex="-1" hidden data-gk-form-done>
             <span class="gk-quote__done-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
             <p class="gk-quote__done-title">Thanks, we have your request.</p>
             <p class="gk-quote__done-text">A Brooklyn estimator will call you back within the hour. Need us sooner? <a href="tel:+17183605527">Call (718) 360-5527</a>.</p>
           </div>
+        </div>
+        <p class="gk-ct-google" aria-label="Google rating: 5.0 out of 5 stars">
+          <span aria-hidden="true">Google 5-Stars</span>
+          <span class="gk-ct-google__stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+        </p>
         </div>
       </div>
     </section>
@@ -289,8 +289,10 @@
             <h2 class="gk-title" id="gk-reviews-title">What our customers say about <span class="gk-hl">Goldenberg Roofing Brooklyn</span></h2>
           </div>
           <div class="gk-head__side">
-            <p class="gk-lede">Read what Brooklyn homeowners and building owners say about our crews, straight from Google.</p>
-            <a class="gk-badge gk-badge--lg" href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Brooklyn+96+Knickerbocker+Ave" target="_blank" rel="noopener"><span class="gk-badge__g"><img src="images/Google__G__logo.svg.webp" alt="Google" width="16" height="16" loading="lazy"></span><span class="gk-greview"><span class="gk-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gk-greview__label">Reviews</span></span></a>
+            <ul class="gk-rbadges" aria-label="Our ratings">
+              <li><a class="gk-rbadge" href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Brooklyn+96+Knickerbocker+Ave" target="_blank" rel="noopener"><img src="images/Google__G__logo.svg.webp" alt="" width="36" height="36" loading="lazy"><span><span class="gk-rbadge__name">Google</span><span class="gk-rbadge__score">5.0<span class="gk-rbadge__stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span></span></span></a></li>
+              <li><span class="gk-rbadge"><img src="images/yelp-badge.png" alt="" width="36" height="36" loading="lazy"><span><span class="gk-rbadge__name">Yelp</span><span class="gk-rbadge__score">5.0<span class="gk-rbadge__stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span></span></span></span></li>
+            </ul>
           </div>
         </div>
 
@@ -300,7 +302,7 @@
           <div class="gk-gcard">
             <span class="gk-gcard__logo"><img src="images/Google__G__logo.svg.webp" alt="Google" width="34" height="34" loading="lazy"></span>
             <div class="gk-gcard__body">
-              <p class="gk-gcard__title"><span class="gk-greview"><span class="gk-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gk-greview__label">Reviews</span></span></p>
+              <p class="gk-gcard__title"><span class="gk-greview"><strong>5.0</strong><span class="gk-greview__star" aria-hidden="true">&#9733;</span><span class="gk-greview__label">Google</span></span></p>
               <p class="gk-gcard__text">See what Brooklyn property owners say about Goldenberg Roofing Brooklyn on Google.</p>
             </div>
             <a class="gk-btn gk-btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Brooklyn+96+Knickerbocker+Ave" target="_blank" rel="noopener">Read our Google reviews<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
@@ -350,18 +352,18 @@
             <p class="gk-ct-faq__card-label"><i class="fa-regular fa-clock" aria-hidden="true"></i>Open 24 hours, 7 days a week</p>
             <div class="gk-actions">
               <a class="gk-btn gk-btn--primary" href="#estimate">Get A Free Estimate</a>
-              <a class="gk-btn gk-btn--call" href="tel:+17183605527"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="gk-tel">(718) 360-5527</span></a>
+              <a class="gk-btn gk-btn--call" href="tel:+17183605527"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="gk-tel">Call (718) 360-5527</span></a>
             </div>
           </div>
         </div>
         <div class="gk-faq">
           <details class="gk-faq__item" name="gk-faq" open>
             <summary class="gk-faq__q"><span>How do I know if my roof needs repair or replacement?</span><span class="gk-faq__icon" aria-hidden="true"></span></summary>
-            <div class="gk-faq__a"><p>Roof leaks, ponding water on flat roofs, damaged flashing or interior water stains all point to a problem. An inspection tells us whether a repair will resolve it or a full replacement is the better long-term answer.</p></div>
+            <div class="gk-faq__a"><p>Roof leaks, ponding water on flat roofs, damaged flashing, or interior water stains all point to a problem. An inspection tells us whether a repair will resolve it or a full replacement is the better long-term answer.</p></div>
           </details>
           <details class="gk-faq__item" name="gk-faq">
             <summary class="gk-faq__q"><span>Do you provide emergency roofing services in Brooklyn?</span><span class="gk-faq__icon" aria-hidden="true"></span></summary>
-            <div class="gk-faq__a"><p>Yes. Goldenberg Roofing Brooklyn provides 24/7 emergency roofing for leaks, storm damage and unexpected roof failures. Call the office and we come out the same day.</p></div>
+            <div class="gk-faq__a"><p>Yes. Goldenberg Roofing Brooklyn provides 24/7 emergency roofing for leaks, storm damage, and unexpected roof failures. Call the office and we come out the same day.</p></div>
           </details>
           <details class="gk-faq__item" name="gk-faq">
             <summary class="gk-faq__q"><span>Can I request a free estimate?</span><span class="gk-faq__icon" aria-hidden="true"></span></summary>
@@ -373,7 +375,7 @@
           </details>
           <details class="gk-faq__item" name="gk-faq">
             <summary class="gk-faq__q"><span>Which Brooklyn neighbourhoods do you cover?</span><span class="gk-faq__icon" aria-hidden="true"></span></summary>
-            <div class="gk-faq__a"><p>All of Brooklyn, including Bushwick, Williamsburg, Greenpoint, Bedford-Stuyvesant, Park Slope, Crown Heights, Brooklyn Heights, Flatbush, Bay Ridge, Sunset Park and Prospect Heights, plus Ridgewood on the Queens border. Not sure we reach you? Call and ask.</p></div>
+            <div class="gk-faq__a"><p>All of Brooklyn, including Bushwick, Williamsburg, Greenpoint, Bedford-Stuyvesant, Park Slope, Crown Heights, Brooklyn Heights, Flatbush, Bay Ridge, Sunset Park, and Prospect Heights. Not sure we reach you? Call and ask.</p></div>
           </details>
         </div>
       </div>
@@ -387,7 +389,7 @@
     <div class="gk-container gk-footer__top">
       <div class="gk-footer__brand">
         <a class="gk-footer__logo" href="goldenberg-brooklyn.html" aria-label="Goldenberg Roofing Brooklyn home"><img src="images/gb-brooklyn/goldenberg-roofing-brooklyn-logo.png" alt="Goldenberg Roofing Brooklyn" width="640" height="451" loading="lazy"></a>
-        <p class="gk-footer__about">Goldenberg Roofing Brooklyn is a licensed and insured roofing contractor for brownstones, row houses, apartment buildings and commercial properties across Brooklyn, with 35+ years of roofing experience in New York City. Free estimates and 24/7 emergency service.</p>
+        <p class="gk-footer__about">Goldenberg Roofing Brooklyn is a licensed and insured roofing contractor for brownstones, row houses, apartment buildings, and commercial properties across Brooklyn, with 35+ years of roofing experience.</p>
         <a class="gk-btn gk-btn--white" href="#estimate">Get A Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
       <nav class="gk-footer__col" aria-label="Roofing services">
@@ -398,7 +400,6 @@
           <li><a href="goldenberg-brooklyn.html#services">Roof Replacement</a></li>
           <li><a href="goldenberg-brooklyn.html#services">Shingle Roofing</a></li>
           <li><a href="goldenberg-brooklyn.html#services">Commercial Roofing</a></li>
-          <li><a href="goldenberg-brooklyn.html#services">Siding &amp; Masonry</a></li>
         </ul>
       </nav>
       <nav class="gk-footer__col" aria-label="Company">
@@ -431,7 +432,7 @@
           <li>
             <a class="gk-badge" href="https://www.google.com/maps/search/?api=1&amp;query=Goldenberg+Roofing+Brooklyn+96+Knickerbocker+Ave" target="_blank" rel="noopener">
               <span class="gk-badge__g"><img src="images/Google__G__logo.svg.webp" alt="Google" width="16" height="16" loading="lazy"></span>
-              <span class="gk-greview"><span class="gk-greview__star" aria-hidden="true">&#9733;</span><strong>5.0</strong><span class="gk-greview__label">Reviews</span></span>
+              <span class="gk-greview"><strong>5.0</strong><span class="gk-greview__star" aria-hidden="true">&#9733;</span><span class="gk-greview__label">Google</span></span>
             </a>
           </li>
           <li><span class="gk-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Licensed &amp; Insured</span></li>
@@ -442,6 +443,6 @@
     </div>
   </footer>
 
-  <script src="js/goldenberg-brooklyn.js?v=1" defer></script>
+  <script src="js/goldenberg-brooklyn.js?v=2" defer></script>
 </body>
 </html>
