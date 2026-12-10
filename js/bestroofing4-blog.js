@@ -1,8 +1,12 @@
 /* Goldenberg Roofing NYC: Blog page (bestroofing4-blog.html). Loaded after
    js/bestroofing4.js. Topic chips and the search box filter the article grid.
-   With no filter, the featured card shows on its own and the grid shows the
-   first PAGE posts behind a "Show more" button; any filter or search hides the
-   featured card and lists every match (the featured post included). */
+   With no filter, the featured card shows on page 1 and the grid pages through
+   the other posts, PAGE at a time. Any filter or search hides the featured
+   card and pages through every match (the featured post included).
+   Dec 7 call: a numbered pager with square boxes (‹ Prev 1 2 3 Next ›, as on
+   Bushwick Roofing) replaces "Show more"; it shows even when everything fits
+   on one page. Changing the topic or the search goes back to page 1; changing
+   the page scrolls back to the top of the list. */
 (function () {
   'use strict';
 
@@ -15,11 +19,13 @@
   var featured = document.querySelector('[data-featured-section]');
   var count = document.querySelector('[data-blog-count]');
   var empty = document.querySelector('[data-blog-empty]');
-  var moreBtn = document.querySelector('[data-blog-more]');
-  var moreWrap = moreBtn ? moreBtn.parentNode : null;
+  var pager = document.querySelector('[data-blog-pager]');
+  var list = document.getElementById('articles');
+  var heading = document.getElementById('blist-title');
   var input = document.getElementById('blog-search');
   var clearBtn = document.querySelector('.bsearch__clear');
   var reset = document.querySelector('[data-blog-reset]');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var total = cards.length;
   var topics = chips.length - 1;
 
@@ -33,45 +39,80 @@
       return el ? el.firstChild.nodeValue || el.textContent : '';
     }).join(' '));
   });
-  var regular = cards.filter(function (card) { return !card.hasAttribute('data-featured'); });
 
-  var state = { topic: 'all', query: '', expanded: false };
+  var state = { topic: 'all', query: '', page: 1 };
 
   function words(q) { return norm(q).split(/\s+/).filter(Boolean); }
+
+  /* Page numbers to show: all of them up to 5 pages, otherwise
+     1 … (current - 1) current (current + 1) … last. */
+  function pageItems(pages) {
+    var items = [];
+    if (pages <= 5) { for (var i = 1; i <= pages; i++) items.push(i); return items; }
+    var p = state.page;
+    var keep = [1, p - 1, p, p + 1, pages].filter(function (n, idx, arr) {
+      return n >= 1 && n <= pages && arr.indexOf(n) === idx;
+    }).sort(function (a, b) { return a - b; });
+    keep.forEach(function (n, idx) {
+      if (idx && n - keep[idx - 1] > 1) items.push('gap');
+      items.push(n);
+    });
+    return items;
+  }
+
+  function renderPager(pages, shown) {
+    if (!pager) return;
+    pager.hidden = shown === 0;
+    if (shown === 0) { pager.innerHTML = ''; return; }
+    var p = state.page;
+    var html = '<button class="bpager__btn bpager__step" type="button" data-page="prev" aria-label="Previous page"' + (p === 1 ? ' disabled' : '') + '><span aria-hidden="true">&lsaquo;</span><span class="bpager__word">Prev</span></button>';
+    html += '<ol class="bpager__list">';
+    pageItems(pages).forEach(function (n) {
+      if (n === 'gap') { html += '<li class="bpager__gap" aria-hidden="true">&hellip;</li>'; return; }
+      var near = pages > 5 && n !== 1 && n !== pages && n !== p ? ' bpager__btn--near' : '';
+      html += '<li><button class="bpager__btn' + near + '" type="button" data-page="' + n + '" aria-label="Page ' + n + '"' + (n === p ? ' aria-current="page"' : '') + '>' + n + '</button></li>';
+    });
+    html += '</ol>';
+    html += '<button class="bpager__btn bpager__step" type="button" data-page="next" aria-label="Next page"' + (p === pages ? ' disabled' : '') + '><span class="bpager__word">Next</span><span aria-hidden="true">&rsaquo;</span></button>';
+    html += '<p class="visually-hidden" aria-live="polite">Page ' + p + ' of ' + pages + '</p>';
+    pager.innerHTML = html;
+  }
 
   function render() {
     var q = words(state.query);
     var filtering = state.topic !== 'all' || q.length > 0;
-    var shown = 0;
 
-    cards.forEach(function (card, i) {
-      var show;
-      if (!filtering) {
-        show = !card.hasAttribute('data-featured') &&
-          (state.expanded || regular.indexOf(card) < PAGE);
-      } else {
-        var topicOk = state.topic === 'all' || card.getAttribute('data-topic') === state.topic;
-        var textOk = q.every(function (w) { return hay[i].indexOf(w) !== -1; });
-        show = topicOk && textOk;
-      }
-      card.hidden = !show;
-      if (show) shown += 1;
+    var matches = cards.filter(function (card, i) {
+      if (!filtering) return !card.hasAttribute('data-featured');
+      var topicOk = state.topic === 'all' || card.getAttribute('data-topic') === state.topic;
+      var textOk = q.every(function (w) { return hay[i].indexOf(w) !== -1; });
+      return topicOk && textOk;
     });
 
-    if (featured) featured.hidden = filtering;
-    if (empty) empty.hidden = shown > 0;
-    if (moreWrap) {
-      var rest = regular.length - PAGE;
-      moreWrap.hidden = filtering || state.expanded || rest <= 0;
-      moreBtn.firstChild.nodeValue = 'Show ' + rest + ' More Articles';
-    }
+    var pages = Math.max(1, Math.ceil(matches.length / PAGE));
+    if (state.page > pages) state.page = pages;
+    var onPage = matches.slice((state.page - 1) * PAGE, state.page * PAGE);
+    cards.forEach(function (card) { card.hidden = onPage.indexOf(card) === -1; });
+
+    if (featured) featured.hidden = filtering || state.page !== 1;
+    if (empty) empty.hidden = matches.length > 0;
+    renderPager(pages, matches.length);
 
     if (count) {
       count.innerHTML = filtering
-        ? 'Showing <strong>' + shown + '</strong> of <strong>' + total + '</strong> articles'
+        ? 'Showing <strong>' + matches.length + '</strong> of <strong>' + total + '</strong> articles'
         : '<strong>' + total + '</strong> articles in <strong>' + topics + '</strong> topics';
     }
     if (clearBtn) clearBtn.hidden = state.query.length === 0;
+  }
+
+  function toListTop() {
+    if (!list) return;
+    list.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
   }
 
   function setTopic(topic) {
@@ -84,6 +125,7 @@
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       setTopic(chip.getAttribute('data-filter'));
+      state.page = 1;
       render();
     });
   });
@@ -91,13 +133,13 @@
   if (input) {
     input.addEventListener('input', function () {
       state.query = input.value.trim();
+      state.page = 1;
       render();
     });
     input.addEventListener('keydown', function (event) {
       if (event.key === 'Enter') {
         event.preventDefault();
-        var list = document.getElementById('articles');
-        if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (list) list.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
       }
     });
   }
@@ -106,6 +148,7 @@
     clearBtn.addEventListener('click', function () {
       input.value = '';
       state.query = '';
+      state.page = 1;
       render();
       input.focus();
     });
@@ -115,19 +158,20 @@
     reset.addEventListener('click', function () {
       if (input) input.value = '';
       state.query = '';
+      state.page = 1;
       setTopic('all');
       render();
     });
   }
 
-  if (moreBtn) {
-    moreBtn.addEventListener('click', function () {
-      var firstNew = regular[PAGE];
-      state.expanded = true;
+  if (pager) {
+    pager.addEventListener('click', function (event) {
+      var btn = event.target.closest('button[data-page]');
+      if (!btn || btn.disabled || btn.getAttribute('aria-current') === 'page') return;
+      var v = btn.getAttribute('data-page');
+      state.page = v === 'prev' ? state.page - 1 : v === 'next' ? state.page + 1 : parseInt(v, 10);
       render();
-      // Move focus to the first newly shown article for keyboard users.
-      var link = firstNew && firstNew.querySelector('a');
-      if (link) link.focus({ preventScroll: true });
+      toListTop();
     });
   }
 

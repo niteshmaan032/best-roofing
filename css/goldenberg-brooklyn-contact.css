@@ -185,15 +185,6 @@
 .gk-ct-side { grid-area: form; align-self: start; min-width: 0; }
 @media (max-width: 959px) { .gk-ct-side { max-width: 640px; width: 100%; } }
 /* Under "We'll call you back within the hour": privacy line, then Google
-   5-Stars under the card (as on bestroofing4-contact-v3.html). */
-.gk-ct-form__private {
-  display: flex; align-items: center; justify-content: center; gap: .45rem;
-  margin: .3rem 0 0; color: var(--gk-muted); font-size: 12.5px; font-weight: 500;
-}
-.gk-ct-form__private i { font-size: .72rem; color: var(--gk-blue); }
-.gk-ct-google {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .6rem;
-  margin: 1rem 0 0; color: var(--gk-ink);
-  font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); font-weight: 800; letter-spacing: -.01em;
-}
-.gk-ct-google__stars { display: inline-flex; gap: .2rem; color: #F5B400; font-size: .95em; }
+   5-Stars under the card (as on bestroofing4-contact-v3.html). The
+   .gk-ct-form__private and .gk-ct-google rules moved to the kit on Dec 7
+   so the homepage forms use the same look. */

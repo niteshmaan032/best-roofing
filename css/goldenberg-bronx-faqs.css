@@ -2,11 +2,9 @@
    Goldenberg Roofing Bronx: FAQ page (goldenberg-bronx-faqs.html)
    Loads after css/goldenberg-bronx.css and only uses its tokens.
    Prefix: gx-faqs-
-   Sections: page hero with live search, numbered contents card, ten
-   numbered topic groups (questions in two ruled columns), "Still have
+   Sections: page hero with live search; a numbered topic rail (1-10, icon
+   on the right) beside ten topic groups (Sean, Dec 7); "Still have
    questions?" with the estimate form.
-   Look: a printed guide. A contents card up top, then each topic opens
-   with a large numeral and a hairline rule; questions sit in two columns.
    ========================================================================== */
 
 /* Hero search card (sits in .gx-pagehero__aside) -------------------------- */
@@ -23,48 +21,55 @@
 .gx-faqs-search__quick button:hover, .gx-faqs-search__quick button[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: var(--on-brand-cta); }
 .gx-faqs-search__status { margin-top: .6rem; color: var(--on-dark-muted); font-size: var(--fs-xs); }
 
-/* Contents card ------------------------------------------------------------ */
-.gx-faqs-contents { padding-bottom: calc(var(--section-pad) * .5); }
-.gx-faqs-toc { display: grid; grid-template-columns: minmax(12rem, .8fr) minmax(0, 4fr); border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: var(--radius-card); background: #fff; box-shadow: var(--shadow-sm); }
-.gx-faqs-toc__head { padding: 1.25rem 1.5rem; border-right: 1px solid var(--line); background: var(--grey-25); }
-.gx-faqs-toc__head .gx-kicker { margin-bottom: .5rem; }
-.gx-faqs-toc__title { font-size: var(--fs-h3); }
-.gx-faqs-toc__note { margin-top: .4rem; color: var(--muted); font-size: var(--fs-xs); line-height: 1.5; }
-.gx-faqs-toc__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.gx-faqs-toc__list li { display: flex; min-width: 0; }
-.gx-faqs-toc__list li + li { border-left: 1px solid var(--line); }
-/* Ten topics (Sean, Nov 27): two rows of five. */
-.gx-faqs-toc__list li:nth-child(5n + 1) { border-left: 0; }
-.gx-faqs-toc__list li:nth-child(n + 6) { border-top: 1px solid var(--line); }
-.gx-faqs-toc__link { position: relative; display: flex; flex-direction: column; gap: .35rem; width: 100%; padding: 1.2rem 1.25rem 1.1rem; color: var(--navy); text-decoration: none; transition: background-color .15s; }
-.gx-faqs-toc__link::after { content: ""; position: absolute; left: 1.25rem; bottom: 0; width: 2rem; height: 3px; background: var(--brand); transition: width .25s ease, left .25s ease; }
-.gx-faqs-toc__link:hover { background: var(--amber-50); }
-.gx-faqs-toc__link:hover::after, .gx-faqs-toc__link:focus-visible::after { left: 0; width: 100%; }
-.gx-faqs-toc__num { color: var(--brand-ink); font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
-.gx-faqs-toc__name { min-height: 2.6em; margin-top: .2rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
-.gx-faqs-toc__count { margin-top: auto; color: var(--muted); font-size: var(--fs-xs); }
-.gx-faqs-toc__list li.is-empty .gx-faqs-toc__link { opacity: .45; }
+/* Topic rail + groups (Sean, Dec 7) ---------------------------------------
+   Left: "Topics", numbered 1-10 with the topic icon on the right. It stays in
+   view while the questions scroll and scrolls on its own when it is taller
+   than the screen, with white space after the last topic. Right: ten topic
+   groups, one ruled column of questions each.
+   <div class="gx-faqs-layout"><nav class="gx-faqs-rail">..</nav><div class="gx-faqs-groups">..</div></div> */
+.gx-faqs-layout { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: var(--col-gap); align-items: start; }
+.gx-faqs-rail {
+  position: sticky; top: calc(var(--nav-h) + var(--header-line) + 1rem);
+  max-height: calc(100vh - var(--nav-h) - var(--header-line) - 2rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 .35rem 2rem 0; scrollbar-width: thin;
+}
+.gx-faqs-rail__title { margin-bottom: .6rem; color: var(--muted); font-size: var(--fs-label); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.gx-faqs-rail__list { display: grid; gap: .25rem; }
+.gx-faqs-rail__link {
+  display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 2rem; align-items: center; gap: .65rem;
+  min-height: 2.75rem; padding: .4rem .5rem .4rem .6rem; border-radius: var(--radius-sm);
+  color: var(--navy); font-size: .9375rem; font-weight: 700; line-height: 1.3; text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.gx-faqs-rail__num { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-xs); background: var(--navy-50); color: var(--brand-ink); font-size: .875rem; font-weight: 800; }
+.gx-faqs-rail__icon { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: var(--radius-sm); color: var(--blue); }
+.gx-faqs-rail__icon svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gx-faqs-rail__link:hover { background: var(--amber-50); }
+.gx-faqs-rail__link[aria-current="true"] { background: var(--blue); color: #fff; }
+.gx-faqs-rail__link[aria-current="true"] .gx-faqs-rail__num { background: var(--brand); color: var(--navy); }
+.gx-faqs-rail__link[aria-current="true"] .gx-faqs-rail__icon { color: var(--brand); }
+.gx-faqs-rail__list li.is-empty .gx-faqs-rail__link { opacity: .4; }
+.gx-faqs-rail__help { margin-top: 1rem; padding: 1rem 1.1rem 1.1rem; border-top: 4px solid var(--brand); border-radius: var(--radius-card); background: var(--navy); color: var(--on-dark-muted); font-size: var(--fs-small); }
+.gx-faqs-rail__helptitle { margin-bottom: .15rem; color: #fff; font-size: 1.0625rem; font-weight: 700; }
+.gx-faqs-rail__help .btn { margin-top: .75rem; }
 
-.gx-faqs-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1rem; padding: 1rem 1.25rem; border-left: 3px solid var(--brand); background: var(--surface-warm); color: var(--navy); }
+.gx-faqs-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 1.5rem; padding: 1rem 1.25rem; border-left: 3px solid var(--brand); background: var(--surface-warm); color: var(--navy); }
 .gx-faqs-empty[hidden] { display: none; }
 .gx-faqs-empty a { color: var(--brand-ink); font-weight: 700; }
 
-/* Topic groups ------------------------------------------------------------- */
-.gx-faqs-group { scroll-margin-top: calc(var(--nav-h) + var(--header-line)); }
+.gx-faqs-groups { min-width: 0; }
+.gx-faqs-group { scroll-margin-top: calc(var(--nav-h) + var(--header-line) + 1rem); }
+.gx-faqs-group + .gx-faqs-group { margin-top: clamp(2rem, 1.5rem + 1.2vw, 2.75rem); }
 .gx-faqs-group[hidden] { display: none; }
-.gx-faqs-group__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5rem 2rem; align-items: baseline; margin-bottom: 1rem; }
-.gx-faqs-group__title { display: flex; align-items: baseline; gap: .65rem; font-size: var(--fs-h2); letter-spacing: -.02em; }
+.gx-faqs-group__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .2rem .85rem; align-items: center; margin-bottom: .85rem; }
+.gx-faqs-group__icon { grid-row: span 2; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-sm); background: var(--blue); color: var(--brand); }
+.gx-faqs-group__icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gx-faqs-group__title { display: flex; align-items: baseline; gap: .5rem; font-size: clamp(1.4rem, 1.15rem + .7vw, 1.85rem); letter-spacing: -.018em; }
 .gx-faqs-group__num { color: var(--brand-ink); }
-.gx-faqs-group__desc { color: var(--muted); font-size: var(--fs-small); }
-.gx-faqs-group__meta { display: flex; align-items: center; gap: 1.25rem; color: var(--muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-.gx-faqs-group__top { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--navy); text-decoration: none; }
-.gx-faqs-group__top svg { width: .9rem; height: .9rem; fill: none; stroke: var(--brand-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.gx-faqs-group__top:hover { color: var(--brand-ink); text-decoration: underline; text-underline-offset: .2em; }
-
-.gx-faqs-group__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--col-gap); align-items: start; }
-.gx-faqs-group__cols .gx-faq__item summary { min-height: 3.5rem; padding-block: .75rem; font-size: 1rem; }
-.gx-faqs-group__cols .gx-faq__a { padding-right: 3rem; }
-.gx-faqs-group__cols .gx-faq[hidden] { display: none; }
+.gx-faqs-group__meta { color: var(--muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.gx-faqs-group__desc { grid-column: 2 / -1; color: var(--muted); font-size: var(--fs-small); }
+.gx-faqs-group .gx-faq__item summary { min-height: 3.5rem; padding-block: .75rem; font-size: 1.0625rem; }
+.gx-faqs-group .gx-faq__a { max-width: 80ch; color: var(--ink); font-size: 1rem; }
 .gx-faqs-group mark { padding: 0 .1em; background: var(--amber-100); color: inherit; }
 
 /* Still have questions? --------------------------------------------------- */
@@ -75,35 +80,27 @@
 
 /* Responsive --------------------------------------------------------------- */
 @media (max-width: 75rem) {
-  .gx-faqs-toc { grid-template-columns: minmax(0, 1fr); }
-  .gx-faqs-toc__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding: .9rem 1.25rem; border-right: 0; border-bottom: 1px solid var(--line); }
-  .gx-faqs-toc__head .gx-kicker { margin: 0; }
-  .gx-faqs-toc__note { margin: 0; }
-  .gx-faqs-group__head { grid-template-columns: minmax(0, 1fr) auto; }
-  .gx-faqs-group__desc { grid-row: 2; }
+  .gx-faqs-layout { grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr); }
 }
 @media (max-width: 60rem) {
   .gx-pagehero__inner:has(.gx-faqs-search) { grid-template-columns: minmax(0, 1fr); }
   .gx-faqs-search { justify-self: stretch; width: 100%; }
-  .gx-faqs-toc__list { grid-template-columns: minmax(0, 1fr); }
-  .gx-faqs-toc__list li + li { border-left: 0; border-top: 1px solid var(--line); }
-  .gx-faqs-toc__link { flex-direction: row; align-items: baseline; gap: .75rem; padding: .7rem 1.25rem; }
-  .gx-faqs-toc__link::after { display: none; }
-  .gx-faqs-toc__num { width: 1.75rem; flex: none; font-size: 1.25rem; }
-  .gx-faqs-toc__name { min-height: 0; margin: 0; }
-  .gx-faqs-toc__count { margin: 0 0 0 auto; white-space: nowrap; }
-  .gx-faqs-group__cols { grid-template-columns: minmax(0, 1fr); }
-  .gx-faqs-group__cols .gx-faq:not([hidden]) + .gx-faq { border-top: 0; }
+  /* Tablets and phones: the rail becomes a numbered contents list above the questions. */
+  .gx-faqs-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .gx-faqs-rail { position: static; max-height: none; overflow: visible; padding: 1rem 1rem .75rem; border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: var(--radius-card); background: #fff; }
+  .gx-faqs-rail__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
   .gx-faqs-ask__inner { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
   .gx-faqs-search { padding: 1rem; }
-  .gx-faqs-toc__head { padding: .8rem 1rem; }
-  .gx-faqs-toc__link { padding: .65rem 1rem; }
-  .gx-faqs-group__head { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
-  .gx-faqs-group__title { font-size: 1.5rem; }
-  .gx-faqs-group__meta { grid-row: auto; justify-content: space-between; }
-  .gx-faqs-group__top { min-height: 2.25rem; }
-  .gx-faqs-group__cols .gx-faq__a { padding-right: 0; }
+  .gx-faqs-rail__list { grid-template-columns: minmax(0, 1fr); }
+  .gx-faqs-rail__help { display: none; }
+  .gx-faqs-group__head { grid-template-columns: auto minmax(0, 1fr); }
+  .gx-faqs-group__icon { grid-row: auto; width: 2.25rem; height: 2.25rem; }
+  .gx-faqs-group__icon svg { width: 1.1rem; height: 1.1rem; }
+  .gx-faqs-group__title { font-size: 1.375rem; }
+  .gx-faqs-group__meta { grid-column: 1 / -1; grid-row: 3; }
+  .gx-faqs-group__desc { grid-column: 1 / -1; }
+  .gx-faqs-group .gx-faq__a { padding-right: 0; }
   .gx-faqs-ask__details .gx-details__value { font-size: .9375rem; }
 }

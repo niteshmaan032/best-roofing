@@ -1414,3 +1414,77 @@ form.quote-card > [hidden] { display: none !important; }
   .page-gx-home .gx-shero__proof { grid-template-columns: max-content repeat(2, minmax(0, 1fr)); }
   .page-gx-home .gx-shero__proof .rating-mark .gx-greview { gap: .2rem; }
 }
+
+
+/* ==========================================================================
+   22. Sean's Dec 7 call
+   ========================================================================== */
+
+/* Back button: smooth scrolling only for in-page links the visitor clicks,
+   never while the browser restores the old scroll position after Back. */
+html { scroll-behavior: auto; }
+html:focus-within { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:focus-within { scroll-behavior: auto; } }
+
+/* Homepage hero: overlay about 20% lighter so the crew shows (was .55 top band,
+   .95 / .84 / .55 across). New Dropbox photos: keep the crew in frame. */
+.page-gx-home .gx-shero__visual::after {
+  background: linear-gradient(180deg, rgba(5, 22, 74, .44) 0%, rgba(5, 22, 74, 0) 32%),
+              linear-gradient(90deg, rgba(5, 22, 74, .76) 0%, rgba(5, 22, 74, .67) 45%, rgba(5, 22, 74, .44) 100%);
+}
+.page-gx-home .gx-shero__slide:nth-child(1) { object-position: center 45%; }
+.page-gx-home .gx-shero__slide:nth-child(2) { object-position: center 12%; }
+.page-gx-home .gx-shero__slide:nth-child(3) { object-position: center 45%; }
+
+/* Every homepage form: "Your information stays private." under the callback
+   line (callback bold, privacy normal, a little space between, as on the
+   Brooklyn contact page). The bottom form adds "Google 5-Stars" under the card.
+   <p class="form-private"><svg class="form-private__lock"><use href="#i-lock"/></svg>Your information stays private.</p>
+   <p class="form-google"><span class="sr-only">..</span><span aria-hidden="true">Google 5-Stars</span><span class="form-google__stars" aria-hidden="true">★★★★★</span></p> */
+.form-callback:has(+ .form-private) { color: var(--ink); font-size: .84375rem; font-weight: 600; line-height: 1.5; }
+.form-private { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-top: -.45rem; color: var(--muted); font-size: .78125rem; font-weight: 500; line-height: 1.6; text-align: center; }
+.form-private__lock { width: .8rem; height: .8rem; flex: none; fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.form-google { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .6rem; margin-top: 1rem; color: var(--navy); font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.form-google__stars { color: var(--brand); font-size: 1.05em; letter-spacing: .12em; }
+@media (min-width: 60.01rem) and (max-height: 780px) {
+  .page-gx-home .gx-shero__form .form-private { margin-top: -.2rem; }
+}
+/* Bottom "Get In Touch" form: card + Google 5-Stars share the right column. */
+.gx-contact__side { display: flex; flex-direction: column; min-width: 0; }
+
+/* About: the two buttons centred under the copy. */
+.page-gx-home .gx-ab__actions { justify-content: center; }
+
+/* "Not sure which service you need?": the phone link is a yellow Call button,
+   the same width as the white estimate button above it. */
+.page-gx-home .gx-svx__help > .btn { min-width: 0 !important; }
+.page-gx-home .gx-svx__help .gx-svx__call { margin-top: .1rem; }
+
+/* Service cards: the whole card links to its page (no estimate buttons on the
+   Bronx homepage). The link's text is read out on desktop and shows as an
+   "Explore <service>" button on phones. */
+.page-gx-home .gx-svx__golabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Flat vs. shingle: the Shingle panel is white, not cream. */
+.gx-panel--shingle { background: #fff; border-color: var(--line-strong); }
+
+/* Commercial: the two buttons centred under the copy. */
+.page-gx-home .gx-commercial__actions { justify-content: center; }
+
+@media (max-width: 40rem) {
+  /* Swipe cards: every card ends with an "Explore <service>" button; the
+     photo takes any spare height so there is no empty white space. */
+  .page-gx-home .gx-svx__card:not(.gx-svx__card--feature) .gx-svx__media { flex: 1 1 auto; height: auto; min-height: var(--svx-media); }
+  .page-gx-home .gx-svx__card:not(.gx-svx__card--feature) .gx-svx__no { top: .75rem; }
+  .page-gx-home .gx-svx__card:not(.gx-svx__card--feature) .gx-svx__body { display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .page-gx-home .gx-svx__title { align-self: flex-start; white-space: normal; }
+  .page-gx-home .gx-svx__go {
+    gap: .55rem; width: auto; height: auto; min-height: 2.75rem; margin-top: .5rem; padding: .55rem 1.1rem;
+    border: 2px solid var(--blue); background: transparent; color: var(--blue); font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  }
+  .page-gx-home .gx-svx__golabel { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .page-gx-home .gx-svx__card:hover .gx-svx__go { background: var(--blue); color: #fff; }
+  .page-gx-home .gx-svx__card--feature .gx-svx__media { flex: 1 1 auto; height: auto; min-height: var(--svx-media); }
+  .page-gx-home .gx-svx__card--feature .gx-svx__body { flex: none; }
+  .page-gx-home .gx-svx__card--feature .gx-svx__btn { margin-top: .5rem; }
+}

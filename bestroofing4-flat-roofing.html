@@ -17,9 +17,9 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="css/bestroofing4.css?v=19">
+  <link rel="stylesheet" href="css/bestroofing4.css?v=20">
   <!-- Page-scoped, loaded after the site sheet. -->
-  <link rel="stylesheet" href="css/bestroofing4-flat-roofing.css?v=3">
+  <link rel="stylesheet" href="css/bestroofing4-flat-roofing.css?v=4">
 </head>
 <body class="page-flat">
 
@@ -91,14 +91,14 @@
             </button>
             <div class="panel panel--three" id="panel-areas" hidden>
               <div class="panel__col">
-                <p class="panel__head"><a href="bestroofing4.html#manhattan">Manhattan</a></p>
+                <p class="panel__head"><a href="bestroofing4-manhattan.html">Manhattan</a></p>
                 <ul class="panel__list">
                   <li><a href="bestroofing4-flat-roofing.html" aria-current="page">Flat Roofing</a></li>
-                  <li><a href="bestroofing4.html#manhattan-shingle-roofing">Shingle Roofing</a></li>
-                  <li><a href="bestroofing4.html#manhattan-commercial-roofing">Commercial Roofing</a></li>
-                  <li><a href="bestroofing4.html#manhattan-roof-repair">Roof Repair</a></li>
-                  <li><a href="bestroofing4.html#manhattan-roof-replacement">Roof Replacement</a></li>
-                  <li><a href="bestroofing4.html#manhattan-siding">Siding Installation</a></li>
+                  <li><a href="bestroofing4-manhattan.html#manhattan-shingle-roofing">Shingle Roofing</a></li>
+                  <li><a href="bestroofing4-manhattan.html#manhattan-commercial-roofing">Commercial Roofing</a></li>
+                  <li><a href="bestroofing4-manhattan.html#manhattan-roof-repair">Roof Repair</a></li>
+                  <li><a href="bestroofing4-manhattan.html#manhattan-roof-replacement">Roof Replacement</a></li>
+                  <li><a href="bestroofing4-manhattan.html#manhattan-siding">Siding Installation</a></li>
                 </ul>
               </div>
               <div class="panel__col">
@@ -180,7 +180,7 @@
           <li>
             <button class="drawer__group" type="button" aria-expanded="false">Areas We Serve<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <ul class="drawer__sub" hidden>
-              <li><a href="bestroofing4.html#manhattan">Manhattan</a></li><li><a href="goldenberg-brooklyn.html">Brooklyn</a></li><li><a href="goldenberg-bronx.html">Bronx</a></li>
+              <li><a href="bestroofing4-manhattan.html">Manhattan</a></li><li><a href="goldenberg-brooklyn.html">Brooklyn</a></li><li><a href="goldenberg-bronx.html">Bronx</a></li>
             </ul>
           </li>
           <li><a class="drawer__link" href="bestroofing4-projects.html">Projects</a></li>
@@ -206,47 +206,49 @@
 
   <main id="main">
 
-    <!-- ================= Hero: light split, framed photo with a yellow offset =================
-         Copy on the left; one real Goldenberg flat-roof photo on the right in a
-         card with a yellow offset frame and the three systems as chips. -->
+    <!-- ================= Hero (Dec 7 call): full photo behind the copy, navy shade,
+         the About page's four credential cards on the bottom edge ================= -->
     <section class="fr-hero" aria-labelledby="fr-hero-title">
-      <div class="wrap fr-hero__grid">
-        <div class="fr-hero__copy">
-          <nav class="fr-crumbs" aria-label="Breadcrumb">
-            <ol>
-              <li><a href="bestroofing4.html">Home</a></li>
-              <li><a href="bestroofing4.html#services">Roofing</a></li>
-              <li><span aria-current="page">Flat Roofing</span></li>
-            </ol>
-          </nav>
-          <h1 class="fr-hero__title" id="fr-hero-title">Flat Roofing in <em>Manhattan &amp; NYC</em></h1>
-          <p class="fr-hero__lede">Installation, repair, and replacement of EPDM, TPO, and modified bitumen roofs for brownstones, apartment buildings, and commercial properties.</p>
-          <div class="fr-actions eq-pair">
-            <a class="pill pill--blue pill--lg" href="bestroofing4-contact-v3.html">Get A Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="pill pill--yellow pill--lg fr-call" href="tel:+12124571324"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call (212) 457-1324</a>
-          </div>
-          <ul class="fr-trust" aria-label="Why owners trust us">
-            <li class="fr-trust__google"><img src="images/Google__G__logo.svg.webp" alt="Google" width="1280" height="1280" decoding="async"><strong>4.9</strong><i class="fa-solid fa-star" aria-hidden="true"></i><span>Google</span></li>
-            <li class="fr-trust__yelp"><img src="images/yelp-badge.png" alt="People love us on Yelp" width="540" height="539" decoding="async"></li>
-            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Licensed &amp; Insured</li>
-            <li><i class="fa-regular fa-clock" aria-hidden="true"></i>Open 24/7</li>
-          </ul>
-        </div>
+      <div class="fr-hero__media">
+        <img class="fr-hero__bg" src="images/gb-nyc/flat-roofing-hero-skyline.jpg" alt="Goldenberg Roofing NYC crew on a white flat roof with the Manhattan skyline in the distance" width="1600" height="1200" fetchpriority="high" decoding="async">
+        <div class="fr-hero__shade" aria-hidden="true"></div>
+      </div>
 
-        <div class="fr-hero__media">
-          <figure class="fr-frame">
-            <img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/27.jpg" alt="The Goldenberg Roofing NYC crew tearing off an old flat roof on a city building" width="1000" height="750" fetchpriority="high" decoding="async">
-            <figcaption class="fr-frame__tag"><i class="fa-solid fa-building" aria-hidden="true"></i>35+ years on NYC roofs</figcaption>
-            <div class="fr-frame__systems">
-              <p>Systems we install</p>
-              <ul>
-                <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i>EPDM Rubber</li>
-                <li><i class="fa-solid fa-sun" aria-hidden="true"></i>TPO</li>
-                <li><i class="fa-solid fa-fire" aria-hidden="true"></i>Modified Bitumen (SBS)</li>
-              </ul>
-            </div>
-          </figure>
+      <div class="wrap fr-hero__inner">
+        <nav class="fr-crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="bestroofing4.html">Home</a></li>
+            <li><a href="bestroofing4-roofing-services.html">Roofing</a></li>
+            <li><span aria-current="page">Flat Roofing</span></li>
+          </ol>
+        </nav>
+        <h1 class="fr-hero__title" id="fr-hero-title">Flat Roofing in <em>Manhattan</em></h1>
+        <p class="fr-hero__lede">Installation, repair, and replacement of EPDM, TPO, and modified bitumen roofs for brownstones, apartment buildings, and commercial properties across New York City.</p>
+        <div class="fr-actions eq-pair">
+          <a class="pill pill--white pill--lg" href="bestroofing4-contact-v3.html">Get A Free Estimate<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="pill pill--yellow pill--lg fr-call" href="tel:+12124571324"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call (212) 457-1324</a>
         </div>
+      </div>
+
+      <div class="wrap fr-creds-wrap">
+        <ul class="ab-creds" aria-label="Credentials">
+          <li class="ab-cred">
+            <span class="ab-cred__icon ab-cred__icon--google"><img src="images/Google__G__logo.svg.webp" alt="" width="1280" height="1280"></span>
+            <span class="ab-cred__body"><strong>4.9 <i class="fa-solid fa-star" aria-hidden="true"></i> Google</strong><small>Google rating</small></span>
+          </li>
+          <li class="ab-cred">
+            <span class="ab-cred__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <span class="ab-cred__body"><strong>Licensed &amp; Insured</strong><small>Residential &amp; commercial</small></span>
+          </li>
+          <li class="ab-cred">
+            <span class="ab-cred__icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+            <span class="ab-cred__body"><strong>35+ Years</strong><small>Roofing New York City</small></span>
+          </li>
+          <li class="ab-cred">
+            <span class="ab-cred__icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+            <span class="ab-cred__body"><strong>Open 24/7</strong><small>Emergency roof repair</small></span>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -262,7 +264,7 @@
         </div>
         <ul class="fr-do__grid">
           <li class="fr-card">
-            <figure class="fr-card__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.13.13-PM-e1622328652586.jpeg" alt="Goldenberg Roofing NYC roofers in hard hats laying a new flat roof system" width="750" height="517" loading="lazy" decoding="async"></figure>
+            <figure class="fr-card__media"><img src="images/gb-nyc/aerial-membrane-install-crew.jpg" alt="Goldenberg Roofing NYC crew installing a new flat roof membrane, seen from above" width="1200" height="900" loading="lazy" decoding="async"></figure>
             <div class="fr-card__body">
               <span class="fr-card__icon"><i class="fa-solid fa-trowel-bricks" aria-hidden="true"></i></span>
               <h3 class="fr-card__title">Flat Roof Installation</h3>
@@ -275,7 +277,7 @@
             </div>
           </li>
           <li class="fr-card">
-            <figure class="fr-card__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/24-1.jpg" alt="Goldenberg Roofing NYC crew removing a worn flat roof down to the wood deck" width="1000" height="750" loading="lazy" decoding="async"></figure>
+            <figure class="fr-card__media"><img src="images/gb-nyc/new-plywood-deck-crew.jpg" alt="Goldenberg Roofing NYC crew fastening a new plywood deck during a flat roof replacement" width="1200" height="900" loading="lazy" decoding="async"></figure>
             <div class="fr-card__body">
               <span class="fr-card__icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></span>
               <h3 class="fr-card__title">Flat Roof Replacement</h3>
@@ -288,7 +290,7 @@
             </div>
           </li>
           <li class="fr-card">
-            <figure class="fr-card__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/36.jpg" alt="Goldenberg Roofing NYC roofers working on the flat roof of a commercial building" width="1000" height="750" loading="lazy" decoding="async"></figure>
+            <figure class="fr-card__media"><img src="images/gb-nyc/roof-repair-parapet-coping.jpg" alt="A Goldenberg Roofing NYC roofer repairing a flat roof along the parapet coping" width="1200" height="900" loading="lazy" decoding="async"></figure>
             <div class="fr-card__body">
               <span class="fr-card__icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
               <h3 class="fr-card__title">Flat Roof Repair</h3>
@@ -321,7 +323,7 @@
           </div>
 
           <div class="fr-tabs__panel" role="tabpanel" id="panel-epdm" aria-labelledby="tab-epdm">
-            <figure class="fr-tabs__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2023/05/The-Advantages-Of-EPDM-Rubber-Roofing-For-Flat-Roofs-e1683810947625.jpg" alt="A finished EPDM rubber flat roof on a brick building" width="526" height="324" loading="lazy" decoding="async"></figure>
+            <figure class="fr-tabs__media"><img src="images/gb-nyc/crew-flat-roof-membrane.jpg" alt="Goldenberg Roofing NYC crew rolling out a new flat roof membrane" width="1200" height="900" loading="lazy" decoding="async"></figure>
             <div class="fr-tabs__body">
               <h3 class="fr-tabs__name">EPDM Rubber Roofing</h3>
               <p>A durable synthetic rubber membrane that stays flexible through heat and cold, so it moves with the building instead of cracking.</p>
@@ -335,7 +337,7 @@
           </div>
 
           <div class="fr-tabs__panel" role="tabpanel" id="panel-tpo" aria-labelledby="tab-tpo" hidden>
-            <figure class="fr-tabs__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/WhatsApp-Image-2021-02-22-at-2.12.13-PM.jpeg" alt="Goldenberg Roofing NYC roofers in branded hoodies on a white flat roof with a skylight" width="718" height="541" loading="lazy" decoding="async"></figure>
+            <figure class="fr-tabs__media"><img src="images/gb-nyc/white-flat-roof-skyline.jpg" alt="A white reflective flat roof by Goldenberg Roofing NYC with the city skyline behind" width="1200" height="900" loading="lazy" decoding="async"></figure>
             <div class="fr-tabs__body">
               <h3 class="fr-tabs__name">TPO Roofing</h3>
               <p>A white, reflective single-ply membrane with heat-welded seams that resist wind uplift and moisture.</p>
@@ -349,7 +351,7 @@
           </div>
 
           <div class="fr-tabs__panel" role="tabpanel" id="panel-modbit" aria-labelledby="tab-modbit" hidden>
-            <figure class="fr-tabs__media"><img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/38.jpg" alt="A Goldenberg Roofing NYC roofer rolling out a granulated cap sheet along a parapet wall" width="1000" height="750" loading="lazy" decoding="async"></figure>
+            <figure class="fr-tabs__media"><img src="images/gb-nyc/sbs-membrane-install-crew.jpg" alt="Goldenberg Roofing NYC crew rolling out an SBS cap sheet on a flat roof" width="1200" height="900" loading="lazy" decoding="async"></figure>
             <div class="fr-tabs__body">
               <h3 class="fr-tabs__name">Modified Bitumen (SBS)</h3>
               <p>A multi-layer system that builds strong waterproofing and durability where a roof needs extra strength and protection.</p>
@@ -470,7 +472,7 @@
         </div>
         <ol class="fr-steps">
           <li class="fr-step"><span class="fr-step__num">01</span><h3>Inspect the roof</h3><p>We check the membrane, flashing, drains, and parapets to find the cause, not just the symptom.</p></li>
-          <li class="fr-step"><span class="fr-step__num">02</span><h3>Recommend the fix</h3><p>We explain your repair or replacement options and give you a free written estimate.</p></li>
+          <li class="fr-step"><span class="fr-step__num">02</span><h3>Recommend the fix</h3><p>We explain your repair or replacement options and give you a free estimate.</p></li>
           <li class="fr-step"><span class="fr-step__num">03</span><h3>Do the work</h3><p>Licensed, insured crews install quality materials that suit your roof.</p></li>
           <li class="fr-step"><span class="fr-step__num">04</span><h3>Final inspection</h3><p>We verify waterproofing, flashing, and drainage, then walk you through upkeep.</p></li>
         </ol>
@@ -486,14 +488,14 @@
         <div class="fr-head fr-head--split">
           <div>
             <p class="eyebrow">Our Flat Roof Work</p>
-            <h2 class="h2" id="fr-work-title">Recent flat roofs by our NYC crews</h2>
+            <h2 class="h2" id="fr-work-title">Recent flat roofs by our Manhattan crews</h2>
           </div>
           <p class="fr-head__note">Photos from Goldenberg Roofing NYC flat roof jobs, from new decking to the finished surface. Click any photo to see it larger.</p>
         </div>
         <ul class="fr-work__grid">
           <li class="fr-work__item fr-work__item--lead">
-            <button class="fr-work__open" type="button" data-full="https://bestroofingnyc.com/wp-content/uploads/2021/02/14-1-1.jpg" aria-label="View larger: new boards fastened across a flat roof inside brick parapet walls">
-              <img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/14-1-1.jpg" alt="Roofers fastening new boards across a flat roof inside brick parapet walls" width="1000" height="750" loading="lazy" decoding="async">
+            <button class="fr-work__open" type="button" data-full="images/gb-nyc/roof-deck-boards-parapet.jpg" aria-label="View larger: new plywood boards fastened across a flat roof inside brick parapet walls">
+              <img src="images/gb-nyc/roof-deck-boards-parapet.jpg" alt="Goldenberg Roofing NYC crew fastening new plywood boards across a flat roof inside brick parapet walls" width="1200" height="900" loading="lazy" decoding="async">
               <span class="fr-work__cap"><span class="fr-work__tag">Flat Roof</span>New boards fastened inside the parapet walls</span>
               <span class="fr-work__zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
             </button>
@@ -520,8 +522,8 @@
             </button>
           </li>
           <li class="fr-work__item">
-            <button class="fr-work__open" type="button" data-full="https://bestroofingnyc.com/wp-content/uploads/2021/02/10-1-e1683811617874.jpg" aria-label="View larger: crew laying new plywood decking on a flat roof">
-              <img src="https://bestroofingnyc.com/wp-content/uploads/2021/02/10-1-e1683811617874.jpg" alt="Crew in hard hats laying new plywood decking on a flat roof" width="399" height="334" loading="lazy" decoding="async">
+            <button class="fr-work__open" type="button" data-full="images/gb-nyc/roof-deck-replacement-crew.jpg" aria-label="View larger: crew laying new plywood decking on a flat roof">
+              <img src="images/gb-nyc/roof-deck-replacement-crew.jpg" alt="Goldenberg Roofing NYC crew laying new plywood decking on a flat roof" width="1200" height="900" loading="lazy" decoding="async">
               <span class="fr-work__cap"><span class="fr-work__tag">Decking</span>New plywood decking going down</span>
               <span class="fr-work__zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
             </button>
@@ -555,7 +557,7 @@
         <div class="fr-head fr-head--split">
           <div>
             <p class="eyebrow eyebrow--light">Why Goldenberg Roofing NYC</p>
-            <h2 class="h2 h2--light" id="fr-why-title">Why NYC owners choose us for flat roofs</h2>
+            <h2 class="h2 h2--light" id="fr-why-title">Why Manhattan owners choose us for flat roofs</h2>
           </div>
           <ul class="fr-why__badges" aria-label="Ratings">
             <li><img src="images/Google__G__logo.svg.webp" alt="Google" width="1280" height="1280" loading="lazy"><strong>4.9</strong><i class="fa-solid fa-star" aria-hidden="true"></i><span>Google</span></li>
@@ -573,13 +575,50 @@
       </div>
     </section>
 
+    <!-- ================= Flat roofing in Manhattan: long-form keyword section (Dec 7 call:
+         several real paragraphs low on the page, after "Why" and before the map) ================= -->
+    <section class="fr-sec fr-seo" id="flat-roofing-manhattan" aria-labelledby="fr-seo-title">
+      <div class="wrap">
+        <div class="fr-head">
+          <p class="eyebrow">Flat Roofing In Manhattan</p>
+          <h2 class="h2" id="fr-seo-title">Flat roof repair, replacement, and installation in Manhattan</h2>
+        </div>
+        <div class="fr-seo__grid">
+          <article class="fr-seo__item">
+            <h3>Why so many Manhattan buildings have flat roofs</h3>
+            <p>Most of Manhattan&rsquo;s brownstones, prewar co&#8209;ops, walk-up apartment buildings, and commercial properties are topped with flat or low-slope roofs. A flat roof suits a dense city block: it sits behind parapet walls, carries HVAC units and skylights, and gives the building usable space on top. It also has to move every drop of rain and snowmelt to a few drains and scuppers, so flat roofing in Manhattan comes down to the right material, careful details, and regular care. Goldenberg Roofing NYC has worked on these roofs for 35+ years, from Harlem and Washington Heights to the Upper East Side, the Upper West Side, Midtown, and Lower Manhattan.</p>
+          </article>
+          <article class="fr-seo__item">
+            <h3>TPO, EPDM, and modified bitumen (SBS) roofing</h3>
+            <p>We install, repair, and replace the three flat roofing systems used most on Manhattan buildings. TPO is a white, reflective single-ply membrane with heat-welded seams, a good fit for commercial roofs and apartment buildings that carry rooftop equipment and take the full summer sun. EPDM is a synthetic rubber membrane that stays flexible through heat and cold, so it moves with older brownstones and mixed-use buildings instead of cracking. Modified bitumen, often called SBS or torch-down roofing, is built up in layers for strong waterproofing on roofs that see foot traffic and heavy weather. The right system depends on the building, its drainage, and how the roof is used, so every recommendation starts with an inspection.</p>
+          </article>
+          <article class="fr-seo__item">
+            <h3>Brownstones, co&#8209;ops, and landmark buildings</h3>
+            <p>Brownstone and townhouse roofs are narrow, sit between neighboring buildings, and meet brick parapets on several sides, so many leaks start at the flashing where the roof turns up the wall. Co&#8209;op and condo buildings add residents, boards, and property managers to the schedule, along with rooftop equipment that needs sound flashing around every curb and pipe. On older and historic blocks, the work is planned around Manhattan&rsquo;s building codes and landmark requirements. Our crews take care of the parapet walls, coping, and cornices that keep water out of the top-floor apartments.</p>
+          </article>
+          <article class="fr-seo__item">
+            <h3>Drainage, ponding water, and roof decks</h3>
+            <p>Standing water is one of the most common reasons a flat roof in Manhattan wears out early. When a drain or scupper clogs or part of the roof settles, water sits on the membrane after every storm and slowly breaks it down. We clear drains, correct the slope where the roof needs it, and seal the seams and flashing around them so water leaves the roof. Roof decks and terraces need the same attention, because the membrane underneath takes foot traffic and is hard to see, so they belong in every flat roof inspection.</p>
+          </article>
+          <article class="fr-seo__item">
+            <h3>Flat roof repair or replacement?</h3>
+            <p>A leak in one area, a split seam, loose flashing, or a small puncture can usually be repaired. When leaks show up in different parts of the building, the membrane is breaking down across the roof, or repair costs keep rising year after year, a full flat roof replacement is often the better investment. We check the membrane, flashing, drains, and parapets first, explain your options, and give you a free estimate. Manhattan&rsquo;s freezing winters and hot summers are hard on any roof, so we recommend an inspection at least once a year and after major storms.</p>
+          </article>
+          <article class="fr-seo__item">
+            <h3>Serving every Manhattan neighborhood</h3>
+            <p>Goldenberg Roofing NYC works out of 1274 5th Ave in East Harlem and serves every Manhattan neighborhood, including Harlem, the Upper East Side, the Upper West Side, Midtown, Chelsea, the West Village, SoHo, Tribeca, and the Financial District. We also take on flat roofing work throughout New York City. Our crews are licensed and insured, we&rsquo;re open 24/7 for emergency flat roof repair, and every project starts with a free estimate. Call <a href="tel:+12124571324">(212) 457-1324</a> to book an inspection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= Areas + map ================= -->
     <section class="fr-sec fr-areas" id="areas" aria-labelledby="fr-areas-title">
       <div class="wrap fr-areas__grid">
         <div class="fr-areas__copy">
           <p class="eyebrow">Areas We Serve</p>
-          <h2 class="h2" id="fr-areas-title">Flat roofing across Manhattan and all of NYC</h2>
-          <p class="fr-areas__lede">Our crews work out of 1274 5th Ave in East Harlem and serve every Manhattan neighborhood.</p>
+          <h2 class="h2" id="fr-areas-title">Flat roofing in every Manhattan neighborhood</h2>
+          <p class="fr-areas__lede">Our crews work out of 1274 5th Ave in East Harlem and serve every Manhattan neighborhood. We also take on flat roofing work throughout New York City.</p>
           <ul class="fr-areas__list">
             <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Harlem</li>
             <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Upper West Side</li>
@@ -721,9 +760,9 @@
     <section class="fr-cta" aria-labelledby="fr-cta-title">
       <div class="wrap fr-cta__inner">
         <div class="fr-cta__copy">
-          <p class="eyebrow eyebrow--light">Free Written Estimates</p>
+          <p class="eyebrow eyebrow--light">Free Estimates</p>
           <h2 class="fr-cta__title" id="fr-cta-title">Need flat roofing in Manhattan?</h2>
-          <p class="fr-cta__text">Call any time, or request a free written estimate for your flat roof.</p>
+          <p class="fr-cta__text">Call any time, or request a free estimate for your flat roof.</p>
           <ul class="fr-cta__facts">
             <li><i class="fa-regular fa-clock" aria-hidden="true"></i>Open 24/7</li>
             <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Licensed &amp; Insured</li>
@@ -743,10 +782,10 @@
     <div class="wrap foot__top">
       <div class="foot__brand">
         <a class="foot__logo" href="bestroofing4.html" aria-label="Goldenberg Roofing NYC home"><img src="images/goldenberg-footer-logo-white.png" alt="Goldenberg Roofing NYC" width="1774" height="887" loading="lazy"></a>
-        <p class="foot__about">Goldenberg Roofing NYC is Manhattan&rsquo;s licensed and insured roofing contractor serving all of NYC for 35+ years. We specialize in residential and commercial roof repair, replacement, and installation, for flat and shingle roofs. Free estimates and 24/7 emergency services available.</p>
+        <p class="foot__about">Goldenberg Roofing NYC is Manhattan&rsquo;s premier licensed and insured roofing contractor serving all of NYC for 35+ years. We specialize in residential and commercial roof repair, replacement, and installation, for flat and shingle roofs. Free estimates and 24/7 emergency services available.</p>
       </div>
       <div class="foot__cols">
-        <nav class="foot__col" aria-label="Roofing"><h2 class="foot__head">Roofing</h2><ul><li class="foot__mobile-hide"><a href="bestroofing4.html#services">Roof Inspection</a></li><li><a href="bestroofing4.html#services">Roof Repair</a></li><li><a href="bestroofing4.html#services">Roof Replacement</a></li><li><a href="bestroofing4-flat-roofing.html" aria-current="page">Flat Roofing</a></li><li><a href="bestroofing4.html#services">Shingle Roofing</a></li><li class="foot__mobile-hide"><a href="bestroofing4.html#services">Commercial Roofing</a></li></ul></nav>
+        <nav class="foot__col" aria-label="Roofing"><h2 class="foot__head">Roofing</h2><ul><li class="foot__mobile-hide"><a href="bestroofing4.html#services">Roof Inspection</a></li><li><a href="bestroofing4-neighborhoods.html">Neighborhoods We Serve</a></li><li><a href="bestroofing4.html#services">Roof Repair</a></li><li><a href="bestroofing4.html#services">Roof Replacement</a></li><li><a href="bestroofing4-flat-roofing.html" aria-current="page">Flat Roofing</a></li><li><a href="bestroofing4.html#services">Shingle Roofing</a></li><li class="foot__mobile-hide"><a href="bestroofing4.html#services">Commercial Roofing</a></li></ul></nav>
         <nav class="foot__col" aria-label="Company"><h2 class="foot__head">Company</h2><ul><li><a href="bestroofing4-about.html">About Us</a></li><li class="foot__mobile-hide"><a href="bestroofing4-projects.html">Projects</a></li><li><a href="bestroofing4-faqs.html">FAQs</a></li><li><a href="bestroofing4-blog.html">Blog</a></li><li><a href="bestroofing4-contact-v3.html">Contact Us</a></li></ul></nav>
         <div class="foot__col foot__col--contact">
           <h2 class="foot__head">Contact</h2>
@@ -767,7 +806,7 @@
     </div>
   </footer>
 
-  <script src="js/bestroofing4.js?v=2" defer></script>
+  <script src="js/bestroofing4.js?v=3" defer></script>
   <script src="js/bestroofing4-flat-roofing.js?v=2" defer></script>
 </body>
 </html>

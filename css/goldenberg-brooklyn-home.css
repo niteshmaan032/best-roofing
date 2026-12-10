@@ -186,3 +186,28 @@
 
 /* Open 24/7 photo banner: content sits a little higher than dead centre. */
 main > .gk-photo-banner { padding-block: clamp(1.25rem, .9rem + 1.2vw, 1.75rem) clamp(3rem, 2.2rem + 2.4vw, 4.5rem); }
+
+
+/* Sean, Dec 7 ---------------------------------------------------------------- */
+/* "What we do" cards: "Get a Free Estimate" is filled blue at rest and turns
+   white (blue text, blue border) on hover, the opposite of before. Scoped to
+   the service cards: .gk-btn--outline elsewhere keeps its look. */
+.gk-home-services .gk-card__foot .gk-btn--outline { background: var(--gk-blue); border-color: var(--gk-blue); color: #fff; }
+.gk-home-services .gk-card__foot .gk-btn--outline:hover { background: #fff; border-color: var(--gk-blue); color: var(--gk-blue); }
+
+/* Top-aligned instead of centred or bottom-aligned: Recent work heading level
+   with its paragraph, About copy level with the photo, "Protect your
+   Brooklyn property" level with the first cards, and the roof-details block. */
+#projects .gk-head--split { align-items: start; }
+.gk-home-about, .gk-home-process__grid, .gk-home-anatomy { align-items: start; }
+.gk-home-anatomy__btn { margin-top: 18px; }
+
+/* FAQs: the left column stays at the top while the questions scroll. It was
+   already sticky, but the two columns were the same height, so it had no
+   room to move. Eight questions now make the list clearly taller, and the
+   side column is kept compact. */
+.gk-home-faq__side { align-self: start; }
+.gk-home-faq__side .gk-lede { max-width: 46ch; }
+
+/* Bottom form: the card and "Google 5-Stars" share the right column. */
+.gk-contact__side { align-self: start; min-width: 0; }

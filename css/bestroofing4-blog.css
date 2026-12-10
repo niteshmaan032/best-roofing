@@ -209,9 +209,29 @@
 .blist__empty-text { margin: .4rem 0 0; color: var(--ink-2); }
 .blist__reset { padding: 0; border: 0; background: none; color: var(--blue); font-weight: 800; text-decoration: underline; cursor: pointer; }
 
-.blist__more { display: flex; justify-content: center; margin-top: 2rem; }
-.blist__more[hidden] { display: none; }
-.blist__more-btn { border-color: var(--blue); }
+/* Numbered pager (Dec 7 call): Bushwick's square boxes in Goldenberg
+   colours. Current page yellow, the rest blue outline; ‹ Prev / Next ›. */
+.bpager { display: flex; align-items: center; justify-content: center; gap: .375rem; margin-top: 2rem; }
+.bpager[hidden] { display: none; }
+.bpager__list { display: flex; align-items: center; gap: .375rem; margin: 0; padding: 0; list-style: none; }
+.bpager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-width: 2.75rem; height: 2.75rem; margin: 0; padding: 0 .8rem;
+  border: 2px solid var(--blue); border-radius: 6px; background: var(--white); cursor: pointer;
+  color: var(--blue); font-family: inherit; font-size: .9375rem; font-weight: 800; line-height: 1;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.bpager__btn span[aria-hidden] { font-size: 1.25rem; line-height: 1; }
+.bpager__btn:hover:not(:disabled):not([aria-current="page"]) { background: var(--blue); color: var(--white); }
+.bpager__btn[aria-current="page"] { border-color: var(--yellow); background: var(--yellow); color: var(--blue-night); cursor: default; }
+.bpager__btn:disabled { opacity: .4; cursor: not-allowed; }
+.bpager__gap { min-width: 1.25rem; color: var(--blue); font-weight: 800; text-align: center; }
+@media (max-width: 40em) {
+  .bpager, .bpager__list { gap: .3rem; }
+  .bpager__btn { min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; }
+  .bpager__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bpager__btn--near { display: none; }
+}
 
 /* --------------------------------------------------------------------------
    Ask the team: blue band over a Goldenberg crew photo

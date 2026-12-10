@@ -173,3 +173,34 @@
 @media (min-width: 960px) and (max-height: 820px) {
   .gk-fq-rail__help { display: none; }
 }
+
+
+/* Sean's call, Dec 7: each topic is numbered 1 to 10 on the left (matching
+   the 01-10 group titles) with its icon on the right, and the question
+   counts are gone. On desktop the topic rail scrolls on its own, so the last
+   topic is never cut off, with white space after it. */
+.gk-fq-chip__num {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: var(--gk-radius-sm); background: var(--gk-pale); color: var(--gk-blue);
+  font-size: 14px; font-weight: 800; line-height: 1;
+}
+.gk-fq-chip__num--blank { background: transparent; }
+.gk-fq-chip__icon { width: 22px; height: auto; border-radius: 0; background: none; color: var(--gk-blue); font-size: 14px; }
+.gk-fq-chip[aria-pressed="true"] .gk-fq-chip__num { background: var(--gk-yellow); color: var(--gk-ink); }
+.gk-fq-chip[aria-pressed="true"] .gk-fq-chip__num--blank { background: transparent; }
+.gk-fq-chip[aria-pressed="true"] .gk-fq-chip__icon { background: none; color: var(--gk-yellow); }
+@media (min-width: 960px) {
+  .gk-fq-chip { padding-right: 12px; }
+  .gk-fq-rail {
+    max-height: calc(100vh - var(--gk-header-h) - 32px);
+    max-height: calc(100dvh - var(--gk-header-h) - 32px);
+    overflow-y: auto; overscroll-behavior: contain;
+    margin-right: -8px; padding: 0 8px 36px 0;
+    scrollbar-width: thin; scrollbar-color: var(--gk-line-strong) transparent;
+  }
+}
+@media (max-width: 959px) {
+  .gk-fq-chip__num--blank { display: none; }
+  .gk-fq-chip { padding-inline: 4px 10px; }
+  .gk-fq-chip__num { width: 28px; height: 28px; font-size: 13px; }
+}

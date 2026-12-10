@@ -8,6 +8,8 @@
      3. Quote forms                   form[data-gk-form] + [data-gk-form-done]
      4. FAQ one open at a time        details.gk-faq__item[name]
      5. Swipe hints                   p.gk-swipe-hint[data-gk-swipe-for]
+     6. Same-page anchors glide       a[href*="#"] to this page
+     7. Back lands on the same spot   sessionStorage, per page
    ========================================================================== */
 (function () {
   'use strict';
@@ -236,6 +238,81 @@
         });
       });
     });
+  }());
+
+
+  /* 6. Same-page anchors glide ----------------------------------------------
+     html no longer has scroll-behavior:smooth (it spoiled the Back button),
+     so links to a section of the page they are on ("#services", "#estimate")
+     scroll smoothly here instead. Other links are left to the browser. */
+  (function smoothAnchors() {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target.closest('a[href*="#"]');
+      if (!link || link.target === '_blank') return;
+      if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
+      var id = decodeURIComponent(link.hash.slice(1));
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    });
+  }());
+
+
+  /* 7. Back lands on the same spot (Sean, Dec 7) ---------------------------
+     After a visitor opens Contact Us from an estimate button and presses
+     Back, they must land exactly where they were. Leaving a page stores which
+     block was at the top of the screen and how far down it was; coming back
+     (Back, Forward or reload) puts that block in the same place again, and
+     repeats it once late content (fonts, map, reviews widget) has loaded,
+     unless the visitor has already scrolled. Measuring from a block instead of
+     the raw pixel offset keeps the spot right even if something above it
+     loads at a different height. A page served from the back/forward cache
+     is already in place and needs none of this. */
+  (function backSpot() {
+    var store;
+    try { store = window.sessionStorage; store.getItem('x'); } catch (e) { return; }
+    var KEY = 'gk-spot:' + location.pathname + location.search;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    function blocks() { return $$('main > *, body > footer'); }
+    function headerH() { var h = document.querySelector('.gk-header'); return h ? h.offsetHeight : 0; }
+    function save() {
+      var list = blocks(), top = headerH(), spot = { y: window.scrollY, i: -1, o: 0 };
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (r.bottom > top) { spot.i = i; spot.o = r.top; break; }
+      }
+      try { store.setItem(KEY, JSON.stringify(spot)); } catch (e) { /* storage full or blocked */ }
+    }
+    window.addEventListener('pagehide', save);
+    document.addEventListener('click', function (event) { if (event.target.closest('a[href]')) save(); }, true);
+
+    var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var type = nav ? nav.type : (performance.navigation && performance.navigation.type === 2 ? 'back_forward' : 'navigate');
+    if (type !== 'back_forward' && type !== 'reload') return;
+    var spot;
+    try { spot = JSON.parse(store.getItem(KEY) || 'null'); } catch (e) { spot = null; }
+    if (!spot) return;
+
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (name) {
+      window.addEventListener(name, function () { moved = true; }, { passive: true, once: true });
+    });
+    function restore() {
+      if (moved) return;
+      var el = spot.i > -1 ? blocks()[spot.i] : null;
+      var y = el ? window.scrollY + el.getBoundingClientRect().top - spot.o : spot.y;
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+    }
+    restore();
+    if (document.readyState === 'complete') { setTimeout(restore, 300); }
+    else window.addEventListener('load', function () { restore(); setTimeout(restore, 300); setTimeout(restore, 1200); });
   }());
 
 }());

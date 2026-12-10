@@ -402,4 +402,56 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootLightbox);
   else bootLightbox();
 
+  /* Back button (Dec 7 call): after "Get A Free Estimate" > Contact Us > Back,
+     the visitor lands where they were. The browser's own restore can land off
+     the spot when something above it (the reviews widget, late photos) grows
+     after the jump, so the place is kept as "this section, this far into it"
+     and re-applied while late content arrives, until the visitor scrolls. */
+  (function () {
+    var store;
+    try { store = window.sessionStorage; store.setItem('gb-t', '1'); store.removeItem('gb-t'); } catch (e) { return; }
+    var KEY = 'gb-pos:' + location.pathname;
+
+    function blocks() {
+      return Array.prototype.slice.call(document.querySelectorAll('main > section, main > div, footer'));
+    }
+    function scrollTop() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+
+    window.addEventListener('pagehide', function () {
+      var y = scrollTop(), list = blocks(), idx = -1, off = 0;
+      for (var i = 0; i < list.length; i++) {
+        var top = list[i].getBoundingClientRect().top + y;
+        if (top <= y + 1) { idx = i; off = y - top; } else break;
+      }
+      try { store.setItem(KEY, JSON.stringify({ i: idx, off: off, y: y })); } catch (e) {}
+    });
+
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var isBack = nav ? nav.type === 'back_forward' : (window.performance && performance.navigation && performance.navigation.type === 2);
+    if (!isBack) return;
+    var saved = null;
+    try { saved = JSON.parse(store.getItem(KEY) || 'null'); } catch (e) {}
+    if (!saved || !saved.y) return;
+
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+      window.addEventListener(type, function () { moved = true; }, { passive: true, once: true });
+    });
+    function apply() {
+      if (moved) return;
+      var el = saved.i >= 0 ? blocks()[saved.i] : null;
+      var y = el ? el.getBoundingClientRect().top + scrollTop() + saved.off : saved.y;
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+    }
+    apply();
+    window.addEventListener('load', apply);
+    [120, 400, 900, 1600, 2600].forEach(function (ms) { setTimeout(apply, ms); });
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(apply);
+      ro.observe(document.body);
+      setTimeout(function () { ro.disconnect(); }, 3500);
+    }
+  }());
+
 }());

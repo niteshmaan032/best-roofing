@@ -23,7 +23,7 @@
 .fr-head--center .fr-head__note { margin-top: .75rem; }
 .fr-head--split .fr-head__note { justify-self: end; }
 
-.h2 em, .fr-hero__title em { font-style: normal; color: var(--blue); }
+.h2 em { font-style: normal; color: var(--blue); }
 
 .fr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .fr-actions--stack { display: grid; }
@@ -53,122 +53,78 @@
 .fr-link:hover i { transform: translateX(3px); }
 
 /* ==========================================================================
-   Hero: light split. Copy left, framed photo right with a yellow offset.
-   Fits a 1440x630 window under the header (H1, lede, buttons, trust row).
+   Hero (Dec 7 call): the crew photo fills the whole hero behind the copy, with
+   the About page's navy shade (heavier on the left, light enough on the right
+   to see the crew). No photo card. The four About credential cards sit on the
+   bottom edge, half on the photo (same on every service page).
    ========================================================================== */
+
+.page-flat { --fr-cred-h: 5.25rem; }
 
 .fr-hero {
   position: relative;
-  overflow: hidden;
-  padding-block: clamp(1.75rem, 1rem + 2vw, 2.5rem) clamp(2rem, 1.2rem + 2.2vw, 2.75rem);
-  background:
-    radial-gradient(circle at 1px 1px, rgba(1, 51, 178, .13) 1.2px, transparent 1.6px) 0 0 / 22px 22px,
-    linear-gradient(180deg, var(--surface-2), #EAF0FB);
+  display: flow-root; /* stops the cards' negative margin collapsing through */
+  isolation: isolate;
+  color: var(--white);
+  background: var(--blue-night);
 }
-/* A blue field behind the photo column, so the frame sits on colour. */
-.fr-hero::before {
-  content: "";
+.fr-hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.fr-hero__bg {
   position: absolute;
-  top: 0; bottom: 0; right: 0;
-  width: 27%;
-  background: var(--blue);
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
 }
+.fr-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 29, 92, .96) 0%, rgba(7, 29, 92, .9) 28%, rgba(7, 29, 92, .6) 50%, rgba(7, 29, 92, .2) 72%, rgba(7, 29, 92, .06) 100%),
+    linear-gradient(0deg, rgba(7, 29, 92, .55) 0%, rgba(7, 29, 92, 0) 40%);
+}
+/* A yellow rule along the bottom edge, behind the cards. */
 .fr-hero::after {
   content: "";
   position: absolute;
-  bottom: 0; right: 0;
-  width: 27%;
-  height: 6px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 4px;
   background: var(--yellow);
 }
-
-.fr-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); align-items: center; gap: clamp(2rem, 4vw, 4.5rem); }
+.fr-hero__inner {
+  padding-top: clamp(1.5rem, 4.5vh, 4rem);
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+}
 
 .fr-crumbs ol { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.fr-crumbs li { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); }
+.fr-crumbs li { display: inline-flex; align-items: center; gap: .35rem; color: rgba(255, 255, 255, .72); }
 .fr-crumbs li + li::before { content: ""; width: .35rem; height: .35rem; background: var(--yellow); transform: rotate(45deg); }
-.fr-crumbs a { color: var(--ink); text-decoration: none; }
-.fr-crumbs a:hover { color: var(--blue); }
-.fr-crumbs [aria-current] { color: var(--blue); }
+.fr-crumbs a { color: var(--white); text-decoration: none; }
+.fr-crumbs a:hover { color: var(--yellow); }
+.fr-crumbs [aria-current] { color: var(--yellow); }
 
 .fr-hero__title {
   margin: 0;
   max-width: 13ch;
-  color: var(--ink);
+  color: var(--white);
   font-size: clamp(2.4rem, 1.5rem + 3vw, 3.9rem);
   font-weight: 800;
   letter-spacing: -.04em;
   line-height: 1.03;
 }
-.fr-hero__title em { display: block; position: relative; width: fit-content; }
-.fr-hero__title em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .16em; background: var(--yellow); z-index: -1; }
+.fr-hero .fr-hero__title em { display: block; color: var(--yellow); font-style: normal; }
 
-.fr-hero__lede { max-width: 50ch; margin: 1.1rem 0 1.5rem; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.6; }
+.fr-hero__lede { max-width: 46ch; margin: 1rem 0 1.5rem; color: rgba(255, 255, 255, .88); font-size: 1.0625rem; line-height: 1.6; }
 
-.fr-trust { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin: 1.5rem 0 0; padding: 1.1rem 0 0; border-top: 1px solid var(--line-strong); list-style: none; }
-.fr-trust li { display: inline-flex; align-items: center; gap: .45rem; font-size: .875rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
-.fr-trust li > i { color: var(--blue); }
-.fr-trust__google img { width: 1.25rem; height: 1.25rem; }
-.fr-trust__google strong { font-size: .9375rem; }
-.fr-trust__google .fa-star { color: var(--yellow-deep); }
-.fr-trust__google span { color: var(--muted); font-weight: 600; }
-.fr-trust__yelp img { width: 2.4rem; height: 2.4rem; }
-
-/* The framed photo: white mat, yellow offset frame, blue corner bracket. */
-.fr-hero__media { position: relative; padding: 0 1.1rem 1.1rem 0; }
-.fr-frame {
-  position: relative;
-  margin: 0;
-  padding: .6rem;
-  border-radius: var(--r-lg);
-  background: var(--white);
-  box-shadow: 0 30px 60px -30px rgba(7, 29, 92, .55);
-}
-.fr-frame::before {
-  content: "";
-  position: absolute;
-  inset: 1.1rem -1.1rem -1.1rem 1.1rem;
-  z-index: -1;
-  border-radius: var(--r-lg);
-  background: var(--yellow);
-}
-.fr-frame::after {
-  content: "";
-  position: absolute;
-  top: -.85rem; left: -.85rem;
-  width: 4.5rem; height: 4.5rem;
-  border-top: 5px solid var(--yellow);
-  border-left: 5px solid var(--yellow);
-  border-top-left-radius: 1.4rem;
-}
-.fr-frame img { width: 100%; aspect-ratio: 16 / 11; height: auto; object-fit: cover; border-radius: calc(var(--r-lg) - .45rem); }
-
-.fr-frame__tag {
-  position: absolute;
-  top: 1.4rem; right: 1.4rem;
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .5rem .85rem;
-  border-radius: 100px;
-  background: var(--blue-night);
-  color: var(--white);
-  font-size: .8125rem; font-weight: 800;
-  box-shadow: 0 10px 20px -12px rgba(7, 29, 92, .6);
-}
-.fr-frame__tag i { color: var(--yellow); }
-
-.fr-frame__systems {
-  position: absolute;
-  left: 1.4rem; right: 1.4rem; bottom: 1.4rem;
-  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
-  padding: .6rem .7rem;
-  border-radius: var(--r-md);
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 14px 30px -18px rgba(7, 29, 92, .7);
-}
-.fr-frame__systems p { margin: 0 .25rem 0 .2rem; color: var(--blue); font-size: .6875rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.fr-frame__systems ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
-.fr-frame__systems li { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .7rem .35rem .4rem; border: 1px solid var(--line-strong); border-radius: 100px; background: var(--white); font-size: .8125rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
-.fr-frame__systems li i { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: .65rem; }
+/* Credential cards: half on the photo, half on the section below. */
+.fr-creds-wrap { position: relative; z-index: 2; margin-bottom: calc(var(--fr-cred-h) / -2); }
+.page-flat .fr-do.fr-sec { padding-top: calc(var(--fr-pad) + var(--fr-cred-h) / 2); }
 
 /* ==========================================================================
    What we do: three service cards
@@ -443,10 +399,8 @@
    ========================================================================== */
 
 @media (max-width: 68em) {
-  .fr-hero::before, .fr-hero::after { display: none; }
-  .fr-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .page-flat { --fr-cred-h: 4.75rem; }
   .fr-hero__title { max-width: 16ch; }
-  .fr-hero__media { max-width: 40rem; }
   .fr-head--split { grid-template-columns: minmax(0, 1fr); }
   .fr-head--split .fr-head__note { justify-self: start; }
   .fr-do__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -468,23 +422,14 @@
 }
 
 @media (max-width: 40em) {
-  .fr-hero { padding-block: 1.25rem 1.75rem; }
+  .fr-hero__shade { background: linear-gradient(180deg, rgba(7, 29, 92, .9) 0%, rgba(7, 29, 92, .84) 55%, rgba(7, 29, 92, .7) 100%); }
+  .fr-hero__bg { width: 150%; object-position: 60% 40%; }
+  .fr-hero__inner { padding-top: 1.25rem; padding-bottom: 1.5rem; }
   .fr-hero__title { font-size: clamp(2.1rem, 9vw, 2.6rem); }
   .fr-hero__lede { margin: .8rem 0 1.1rem; font-size: 1rem; }
   .fr-actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
   .fr-actions .pill { width: 100%; }
   .fr-call { min-height: 3.5rem; font-size: 1.125rem; }
-  .fr-trust { gap: .55rem 1rem; }
-  .fr-hero__media { padding: .25rem .75rem .75rem .25rem; }
-  .fr-frame { padding: .4rem; }
-  .fr-frame::before { inset: .75rem -.75rem -.75rem .75rem; }
-  .fr-frame::after { top: -.5rem; left: -.5rem; width: 3rem; height: 3rem; border-width: 4px; }
-  .fr-frame img { aspect-ratio: 4 / 3; }
-  .fr-frame__tag { top: .9rem; right: .9rem; font-size: .75rem; padding: .4rem .7rem; }
-  /* On a phone the chips move under the photo so they never cover it all. */
-  .fr-frame__systems { position: static; margin-top: .4rem; padding: .5rem .25rem .2rem; box-shadow: none; background: transparent; }
-  .fr-frame__systems p { flex-basis: 100%; }
-  .fr-frame__systems li { font-size: .75rem; }
   .fr-do__grid { grid-template-columns: minmax(0, 1fr); }
   .fr-tabs__list { display: grid; grid-template-columns: minmax(0, 1fr); padding: .5rem; gap: .35rem; }
   .fr-tabs__tab { min-width: 0; width: 100%; min-height: 3.1rem; }
@@ -525,4 +470,28 @@
 }
 
 /* Nov 27 call: the Google line reads "5.0 ★ Google" in near-black, no count. */
-.fr-trust__google span, .fr-why__badges span { color: var(--ink); }
+.fr-why__badges span { color: var(--ink); }
+
+/* ==========================================================================
+   Dec 7 call: "Flat roofing in Manhattan", the long keyword section between
+   "Why" (navy) and the map (white). Six short articles in three columns.
+   ========================================================================== */
+.fr-seo { background: var(--surface-2); }
+.fr-seo .fr-head .h2 { max-width: 30ch; }
+.fr-seo__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 2.5vw, 2.75rem);
+}
+.fr-seo__item { padding-top: 1rem; border-top: 3px solid var(--yellow); }
+.fr-seo__item h3 { margin: 0 0 .55rem; color: var(--blue-night); font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; }
+.fr-seo__item p { margin: 0; color: var(--ink); font-size: .9375rem; line-height: 1.65; }
+.fr-seo__item a { color: var(--blue); font-weight: 700; text-decoration: none; }
+.fr-seo__item a:hover { text-decoration: underline; }
+@media (max-width: 68em) {
+  .fr-seo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40em) {
+  .fr-seo__grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .fr-seo__item p { font-size: .9375rem; line-height: 1.65; }
+}

@@ -3,8 +3,10 @@
 
    Live search over the ten FAQ topics: hides questions (and whole topics)
    that do not match, highlights the match, opens the first hit, and keeps
-   the contents counts in step. One answer is open at a time across the page
-   through the shared <details name="gx-faqs">. */
+   the topic rail and group counts in step. One answer is open at a time
+   across the page through the shared <details name="gx-faqs">.
+   Topic rail (Sean, Dec 7): the topic in view is marked in the rail, and the
+   rail scrolls itself (never the page) to keep that topic visible. */
 (function () {
   'use strict';
   function toArray(list) { return Array.prototype.slice.call(list); }
@@ -12,7 +14,7 @@
   var search = document.getElementById('faq-search');
   var groups = toArray(document.querySelectorAll('.gx-faqs-group'));
   if (!search || !groups.length) return;
-  var tocLinks = toArray(document.querySelectorAll('.gx-faqs-toc__link[href^="#"]'));
+  var tocLinks = toArray(document.querySelectorAll('.gx-faqs-rail__link[href^="#"]'));
   function linkFor(group) { return tocLinks.filter(function (a) { return a.getAttribute('href') === '#' + group.id; })[0]; }
 
   var status = document.querySelector('[data-faq-status]');
@@ -99,6 +101,26 @@
   /* One answer open at a time across every topic. <details name> does this
      natively; this covers browsers without it (the kit's fallback only works
      inside a single .gx-faq column). */
+  /* Rail: mark the topic in view; keep it visible inside the rail. */
+  var rail = document.querySelector('.gx-faqs-rail');
+  var current = null;
+  function markCurrent(link) {
+    if (!link || link === current) return;
+    if (current) current.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'true');
+    current = link;
+    if (!rail || rail.scrollHeight <= rail.clientHeight + 1) return;
+    var r = link.getBoundingClientRect(), b = rail.getBoundingClientRect(), pad = 48;
+    if (r.top < b.top + pad) rail.scrollTop -= (b.top + pad - r.top);
+    else if (r.bottom > b.bottom - pad) rail.scrollTop += (r.bottom - (b.bottom - pad));
+  }
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) markCurrent(linkFor(en.target)); });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    groups.forEach(function (g) { spy.observe(g); });
+  }
+
   var all = toArray(document.querySelectorAll('.gx-faqs-group details'));
   all.forEach(function (d) {
     d.addEventListener('toggle', function () {

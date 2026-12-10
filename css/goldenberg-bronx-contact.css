@@ -128,3 +128,11 @@
 @media (min-width: 64.0625rem) {
   .gx-ct-office__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 }
+
+/* Sean, Dec 7 call: the privacy line sat too close. Same block as the Brooklyn
+   contact page: callback line bold, privacy line normal (blue lock), a little
+   more space between, then "Google 5-Stars" under the card. */
+.gx-ct-form .form-callback { margin-top: -.3rem; color: var(--ink); font-size: .84375rem; font-weight: 600; line-height: 1.5; }
+.gx-ct-form__private { margin-top: -.3rem; color: var(--muted); font-size: .78125rem; font-weight: 500; line-height: 1.6; }
+.gx-ct-form__lock { stroke: var(--blue); }
+.gx-ct-google { margin-top: 1rem; }

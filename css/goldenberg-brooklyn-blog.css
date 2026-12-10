@@ -173,3 +173,30 @@ a.gk-bl-ask__fact:hover { border-color: #fff; color: #fff; background: rgba(5, 1
 .gk-bl-topics .gk-swipe-hint { align-self: stretch; margin: 0; }
 /* "We inspect it and send a free itemized estimate." stays on one line. */
 .gk-bl-cta .gk-cta-band__text { max-width: none; }
+
+
+/* Sean's call, Dec 7: numbered boxed pager under the articles, copied from
+   Bushwick's blog (square boxes: Prev 1 2 3 Next) in the Goldenberg colours:
+   blue boxes, the current page in yellow. It shows even when every article
+   fits on one page; "Show more" is gone. */
+.gk-bl-pager { display: flex; align-items: center; justify-content: center; gap: .375rem; margin-top: 1.25rem; }
+.gk-bl-pager__list { display: flex; align-items: center; gap: .375rem; list-style: none; }
+.gk-bl-pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-width: 2.75rem; height: 2.75rem; margin: 0; padding: 0 .8rem;
+  border: 2px solid var(--gk-blue); border-radius: var(--gk-radius); background: #fff; cursor: pointer;
+  color: var(--gk-blue); font-family: inherit; font-size: .9375rem; font-weight: 700; line-height: 1;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.gk-bl-pager__btn span[aria-hidden] { font-size: 1.25rem; line-height: 1; }
+.gk-bl-pager__btn:hover:not(:disabled):not([aria-current="page"]) { background: var(--gk-blue); color: #fff; }
+.gk-bl-pager__btn[aria-current="page"] { border-color: var(--gk-yellow); background: var(--gk-yellow); color: var(--gk-ink); cursor: default; }
+.gk-bl-pager__btn:disabled { opacity: .4; cursor: not-allowed; }
+.gk-bl-pager__gap { min-width: 1.25rem; color: var(--gk-blue); font-weight: 700; text-align: center; }
+@media (max-width: 559px) {
+  .gk-bl-pager, .gk-bl-pager__list { gap: .3rem; }
+  .gk-bl-pager__btn { min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; }
+  .gk-bl-pager__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .gk-bl-pager__btn--near { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .gk-bl-pager__btn { transition: none; } }

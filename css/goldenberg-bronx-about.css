@@ -216,3 +216,36 @@
   .gx-abt-cta__copy { padding-left: var(--space-4); }
   .gx-abt-cta__actions .btn { flex: 1 1 100%; }
 }
+
+/* ==========================================================================
+   Sean's Dec 7 call: the About hero is a full photo above the fold, behind
+   the text, with an overlay light enough to see the crew (no photo card).
+   ========================================================================== */
+.gx-abt-hero {
+  isolation: isolate; display: flex; align-items: center;
+  min-height: min(calc(100svh - 2.5rem), 52rem);
+  padding: calc(var(--nav-h) + var(--header-line) + clamp(1.5rem, .75rem + 2.5vh, 3rem)) 0 clamp(2rem, 1rem + 3vh, 3.5rem);
+  border-bottom: 0; background: var(--navy-deep); color: var(--on-dark-muted);
+}
+.gx-abt-hero__bg { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.gx-abt-hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 75% 45%; }
+.gx-abt-hero__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5, 22, 74, .4) 0%, rgba(5, 22, 74, 0) 30%),
+              linear-gradient(90deg, rgba(5, 22, 74, .84) 0%, rgba(5, 22, 74, .7) 42%, rgba(5, 22, 74, .3) 70%, rgba(5, 22, 74, .12) 100%);
+}
+.gx-abt-hero__inner { display: block; width: 100%; }
+.gx-abt-hero__copy { max-width: 44rem; }
+.gx-abt-hero .gx-crumbs li { color: var(--on-dark-muted); }
+.gx-abt-hero .gx-crumbs a { color: #fff; }
+.gx-abt-hero .gx-crumbs [aria-current] { color: var(--amber-300); font-weight: 700; }
+.gx-abt-hero h1 { color: #fff; }
+.gx-abt-hero .gx-lede { color: rgba(255, 255, 255, .9); }
+.gx-abt-hero__facts, .gx-abt-hero__facts li + li { border-color: var(--line-dark); }
+.gx-abt-hero__facts strong { color: #fff; }
+.gx-abt-hero__facts span { color: var(--on-dark-muted); }
+@media (max-width: 60rem) {
+  .gx-abt-hero { min-height: 0; }
+  .gx-abt-hero__bg img { object-position: 85% 40%; }
+  .gx-abt-hero__bg::after { background: linear-gradient(180deg, rgba(5, 22, 74, .78) 0%, rgba(5, 22, 74, .6) 100%); }
+}

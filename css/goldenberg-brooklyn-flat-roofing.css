@@ -6,7 +6,7 @@
    leak, process, recent work, why us, areas, reviews, FAQs, estimate form, CTA.
 
     0. Current-page marks in the dropdown and drawer (not styled by the kit)
-    1. Hero: blue panel, copy | framed photo + systems card
+    1. Hero: full photo hero (Dec 7), copy + the About credential cards
     2. Services cards
     3. Systems
     4. 24/7 banner
@@ -19,6 +19,7 @@
    11. FAQs
    12. Estimate form
    13. Final CTA card
+   Dec 7: "Flat roofing in Brooklyn" keyword section (after Why us)
    ========================================================================== */
 
 
@@ -32,29 +33,6 @@
 .gk-fr-hero { padding-block: clamp(1.75rem, 1.2rem + 2vw, 3rem) clamp(2rem, 1.4rem + 2.2vw, 3.25rem); }
 .gk-fr-hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 28px clamp(32px, 4.5vw, 72px); align-items: center; }
 .gk-fr-hero .gk-hero__title { font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.3rem); }
-
-/* Framed photo: yellow offset outline behind, a tag on top, the systems card overlapping. */
-.gk-fr-frame { position: relative; isolation: isolate; margin: 0 18px 18px 0; }
-.gk-fr-frame::before {
-  content: ""; position: absolute; z-index: -1; inset: 18px -18px -18px 18px;
-  border: 3px solid var(--gk-yellow); border-radius: var(--gk-radius);
-}
-.gk-fr-frame > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--gk-radius); box-shadow: var(--gk-shadow-lg); }
-.gk-fr-frame__tag {
-  position: absolute; left: 14px; top: 14px;
-  display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px;
-  border-radius: var(--gk-radius-sm); background: var(--gk-yellow); color: var(--gk-ink);
-  font-size: 13.5px; font-weight: 800; line-height: 1.2;
-}
-.gk-fr-frame__systems {
-  position: absolute; left: -26px; bottom: 22px;
-  padding: 12px 16px 13px; background: #fff; color: var(--gk-ink);
-  border-radius: var(--gk-radius); border-left: 4px solid var(--gk-yellow); box-shadow: var(--gk-shadow-lg);
-}
-.gk-fr-frame__systems p { margin-bottom: 7px; color: var(--gk-muted); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.gk-fr-frame__systems ul { display: grid; gap: 6px; list-style: none; }
-.gk-fr-frame__systems li { display: flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
-.gk-fr-frame__systems i { width: 16px; color: var(--gk-blue); text-align: center; }
 
 
 /* 2. Services cards ----------------------------------------------------------- */
@@ -238,9 +216,6 @@
 }
 @media (max-width: 959px) {
   .gk-fr-hero__grid, .gk-fr-areas, .gk-fr-faq, .gk-fr-quote { grid-template-columns: minmax(0, 1fr); }
-  .gk-fr-frame { max-width: 620px; margin: 0 12px 12px 0; }
-  .gk-fr-frame::before { inset: 12px -12px -12px 12px; }
-  .gk-fr-frame__systems { left: 12px; bottom: 12px; }
   .gk-fr-faq__side { position: static; }
   .gk-fr-work { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
   .gk-fr-work__item--lead { grid-row: span 1; }
@@ -254,8 +229,6 @@
   .gk-fr-do { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 599px) {
-  .gk-fr-frame__systems { position: relative; left: auto; bottom: auto; margin: -34px 12px 0; }
-  .gk-fr-frame__systems li { font-size: 14px; }
   .gk-fr-choice { grid-template-columns: minmax(0, 1fr); }
   .gk-fr-leaks__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .gk-fr-leak { padding: 12px; }
@@ -276,8 +249,6 @@
 
 
 /* Sean's call, Nov 27 ---------------------------------------------------------- */
-/* Hero: the copy starts level with the top of the photo. */
-.gk-fr-hero__grid { align-items: start; }
 /* Closing CTA: the navy slab and its yellow edge hang off the button row
    (kit .gk-slab), so the yellow line never runs through "Get A Free Estimate". */
 .gk-fr-cta::before, .gk-fr-cta::after { display: none; }
@@ -287,4 +258,27 @@
 }
 @media (max-width: 599px) {
   .gk-fr-cta { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Sean's call, Dec 7 -------------------------------------------------------- */
+/* Hero: full photo hero like About (kit .gk-hero--photo + the lighter overlay
+   tokens), copy on the left so the crew shows on the right, the About
+   credential cards (kit .gk-ab-creds) along the bottom. */
+.gk-fr-hero { padding-block: clamp(1rem, .75rem + 1vw, 1.5rem) clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+.gk-fr-hero .gk-hero__bg { object-position: center 38%; }
+.gk-fr-hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.gk-fr-hero .gk-crumbs { margin-bottom: 14px; }
+@media (max-width: 959px) {
+  .gk-fr-hero__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* "Flat roofing in Brooklyn": six short articles in two columns. */
+.gk-fr-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(24px, 4vw, 56px); }
+.gk-fr-guide__block { padding-top: 14px; border-top: 3px solid var(--gk-yellow); }
+.gk-fr-guide__block h3 { color: var(--gk-ink); font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.gk-fr-guide__block p { margin-top: 6px; color: var(--gk-text); font-size: 15.5px; line-height: 1.65; }
+.gk-fr-guide__block a { font-weight: 700; }
+@media (max-width: 859px) {
+  .gk-fr-guide { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }

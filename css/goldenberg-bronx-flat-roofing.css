@@ -254,3 +254,49 @@
 /* Kit gap (reported): in the footer, ".bkf__rating span { color: #fff }" turns the
    Google badge star white. The brief wants one yellow star everywhere. */
 .bkf__rating .gx-greview__star { color: var(--brand); }
+
+/* ==========================================================================
+   Sean's Dec 7 call
+   ========================================================================== */
+
+/* 1. Hero: the crew photo fills the whole hero above the fold, behind the
+   copy, with an overlay light enough to see the photo (no photo card). */
+.gx-fr-hero { display: flex; align-items: center; min-height: min(calc(100svh - 2.5rem), 52rem); }
+.gx-fr-hero .gx-pagehero__bg { inset: 0; }
+.gx-fr-hero .gx-pagehero__bg img { opacity: 1; object-position: 70% 50%; }
+.gx-fr-hero .gx-pagehero__bg::after {
+  background: linear-gradient(180deg, rgba(5, 22, 74, .4) 0%, rgba(5, 22, 74, 0) 30%),
+              linear-gradient(90deg, rgba(5, 22, 74, .86) 0%, rgba(5, 22, 74, .72) 42%, rgba(5, 22, 74, .3) 70%, rgba(5, 22, 74, .12) 100%);
+}
+.gx-fr-hero .gx-fr-hero__inner { grid-template-columns: minmax(0, 46rem); width: 100%; }
+.gx-fr-hero .gx-pagehero__copy > p:not(.gx-fr-hero__sub) { color: rgba(255, 255, 255, .9); }
+@media (max-width: 60rem) {
+  .gx-fr-hero { min-height: 0; }
+  .gx-fr-hero .gx-pagehero__bg img { object-position: 85% 50%; }
+  .gx-fr-hero .gx-pagehero__bg::after { background: linear-gradient(180deg, rgba(5, 22, 74, .78) 0%, rgba(5, 22, 74, .6) 100%); }
+}
+
+/* 4. TPO / EPDM / SBS: the title links to its service page; a yellow
+   "Free Estimate" button goes to Contact Us. The rest of the card is not a link. */
+.gx-fr-type .gx-card__title a { color: inherit; text-decoration: none; }
+.gx-fr-type .gx-card__title a:hover, .gx-fr-type .gx-card__title a:focus-visible { color: var(--brand-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.gx-fr-type .gx-card__foot { padding-top: .75rem; }
+.gx-fr-type__btn { min-width: 10rem; }
+
+/* 9b. Long keyword section: head (sticky on desktop) left, prose right. */
+.gx-fr-guide__inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: var(--col-gap); align-items: start; }
+.gx-fr-guide__head { position: sticky; top: calc(var(--nav-h) + var(--header-line) + 1.5rem); min-width: 0; }
+.gx-fr-guide__head .gx-lede { margin-top: var(--space-3); }
+.gx-fr-guide__btn { margin-top: var(--space-5); }
+.gx-fr-guide__body { min-width: 0; max-width: 72ch; color: var(--ink); font-size: 1.0625rem; line-height: 1.7; }
+.gx-fr-guide__body h3 { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: var(--fs-h3); }
+.gx-fr-guide__body h3 + p { margin-top: .5rem; }
+.gx-fr-guide__body a { color: var(--brand-ink); font-weight: 700; }
+@media (max-width: 60rem) {
+  .gx-fr-guide__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .gx-fr-guide__head { position: static; }
+}
+@media (max-width: 40rem) {
+  .gx-fr-guide__body { font-size: 1rem; }
+  .gx-fr-guide__btn { width: 100%; }
+}

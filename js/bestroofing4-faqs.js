@@ -2,6 +2,10 @@
    Goldenberg Roofing NYC: FAQs page (bestroofing4-faqs.html). Loaded after js/bestroofing4.js.
    - Live search over questions and answers, with "N questions in N topics".
    - Topic buttons (rail on desktop, chips on phones) filter to one topic.
+     Topics are numbered 1-10; there are no question counts (Sean, Dec 7).
+   - Desktop: the rail scrolls on its own; the active topic is kept in view.
+   - Phones: "Swipe to see more" under the chip row while it overflows,
+     until the row has been swiped.
    - One answer open at a time across the whole page.
    ========================================================================== */
 (function () {
@@ -19,7 +23,26 @@
   var groups = Array.prototype.slice.call(groupsWrap.querySelectorAll('[data-fq-group]'));
   var allItems = Array.prototype.slice.call(groupsWrap.querySelectorAll('details.fq-qa'));
 
+  var rail = document.querySelector('.fq-rail');
+  var PHONE_RAIL = window.matchMedia('(max-width: 61.99em)');
   var topic = 'all';
+
+  // "Swipe to see more" under the phone chip row: shown only while the row
+  // overflows and has not been swiped yet.
+  var chipRow = document.getElementById('fq-chips');
+  var hint = document.querySelector('[data-fq-hint]');
+  var swiped = false;
+  function syncHint() {
+    if (!hint || !chipRow) return;
+    hint.hidden = swiped || !PHONE_RAIL.matches || chipRow.scrollWidth <= chipRow.clientWidth + 4;
+  }
+  if (chipRow) {
+    chipRow.addEventListener('scroll', function () {
+      if (chipRow.scrollLeft > 24 && !swiped) { swiped = true; syncHint(); }
+    }, { passive: true });
+  }
+  syncHint();
+  window.addEventListener('resize', syncHint);
 
   // Header height for the sticky topic chips on tablets and phones.
   var siteHeader = document.getElementById('bar');
@@ -107,28 +130,18 @@
 
     var topicsShown = 0;
     groups.forEach(function (g) {
-      var key = g.getAttribute('data-fq-group');
-      var n = perGroup[key] || 0;
+      var n = perGroup[g.getAttribute('data-fq-group')] || 0;
       g.hidden = n === 0;
       if (n) topicsShown++;
-      var count = g.querySelector('[data-fq-group-count]');
-      if (count) count.textContent = plural(n, 'question', 'questions');
     });
 
-    // Chip counts follow the search, not the topic, so they say what each
-    // topic would show.
-    var totalMatches = 0;
+    // While searching, topics with no matching question are dimmed. This
+    // follows the search, not the chosen topic.
     chips.forEach(function (chip) {
       var key = chip.getAttribute('data-fq-topic');
-      var c = chip.querySelector('[data-fq-count]');
       if (key === 'all') return;
-      var n = perGroupAll[key] || 0;
-      totalMatches += n;
-      if (c) c.textContent = n;
-      chip.classList.toggle('is-empty', n === 0);
+      chip.classList.toggle('is-empty', !perGroupAll[key]);
     });
-    var allCount = document.querySelector('[data-fq-count="all"]');
-    if (allCount) allCount.textContent = totalMatches;
 
     if (status) {
       status.innerHTML = shown
@@ -155,10 +168,17 @@
       var delta = active.getBoundingClientRect().left - row.getBoundingClientRect().left - pad;
       row.scrollTo({ left: row.scrollLeft + delta, behavior: 'smooth' });
     }
+    // Desktop: keep the active topic inside the rail's own scroll box (the
+    // page itself does not move).
+    if (active && rail && !PHONE_RAIL.matches && rail.scrollHeight > rail.clientHeight) {
+      var r = rail.getBoundingClientRect();
+      var a = active.getBoundingClientRect();
+      if (a.top < r.top + 8) rail.scrollTop -= r.top + 8 - a.top;
+      else if (a.bottom > r.bottom - 32) rail.scrollTop += a.bottom - (r.bottom - 32);
+    }
     if (scroll) {
       var top = groupsWrap.getBoundingClientRect().top;
-      var rail = document.querySelector('.fq-rail');
-      var railSticky = rail && window.matchMedia('(max-width: 61.99em)').matches;
+      var railSticky = rail && PHONE_RAIL.matches;
       var offset = (siteHeader ? siteHeader.offsetHeight : 0) + (railSticky ? rail.offsetHeight : 0) + 16;
       // Only scroll up to the list when its top has gone off-screen.
       if (top < offset) window.scrollBy({ top: top - offset, behavior: 'smooth' });
